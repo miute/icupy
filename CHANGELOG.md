@@ -3,6 +3,10 @@
 <!-- 2026-12-10/ -->
 ## Unreleased
 
+### Added
+
+- Add support for Python 3.15 ([#277])
+
 ### Removed
 
 - **Breaking:** drop support for ICU older than 74 ([#276])
@@ -456,3 +460,4 @@ Initial release.
 [#270]: https://github.com/miute/icupy/pull/270
 [#271]: https://github.com/miute/icupy/pull/271
 [#276]: https://github.com/miute/icupy/pull/276
+[#277]: https://github.com/miute/icupy/pull/277
