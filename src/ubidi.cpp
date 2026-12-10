@@ -63,43 +63,41 @@ void init_ubidi(py::module &m) {
   // enum UBiDiDirection
   //
   py::native_enum<UBiDiDirection>(m, "UBiDiDirection", "enum.IntEnum", R"doc(
-UBiDiDirection values indicate the text direction.
+:class:`!UBiDiDirection` values indicate the text direction.
       )doc")
       .value("UBIDI_LTR", UBIDI_LTR, R"doc(
              Left-to-right text.
 
-             - As return value for :func:`ubidi_get_direction`, it means that the
-               source string contains no right-to-left
-               characters, or that the source string is empty and the paragraph
-               level is even.
+             - As return value for :func:`ubidi_get_direction`, it means that
+               the source string contains no right-to-left characters, or that
+               the source string is empty and the paragraph level is even.
              - As return value for :func:`ubidi_get_base_direction`, it means
-               that the first strong character of the
-               source string has a left-to-right direction.
+               that the first strong character of the source string has a
+               left-to-right direction.
              )doc")
       .value("UBIDI_RTL", UBIDI_RTL, R"doc(
              Right-to-left text.
 
-             - As return value for :func:`ubidi_get_direction`, it means that the
-               source string contains no left-to-right
-               characters, or that the source string is empty and the paragraph
-               level is odd.
+             - As return value for :func:`ubidi_get_direction`, it means that
+               the source string contains no left-to-right characters, or that
+               the source string is empty and the paragraph level is odd.
              - As return value for :func:`ubidi_get_base_direction`, it means
-               that the first strong character of the
-               source string has a right-to-left direction.
+               that the first strong character of the source string has a
+               right-to-left direction.
              )doc")
       .value("UBIDI_MIXED", UBIDI_MIXED, R"doc(
              Mixed-directional text.
 
              As return value for :func:`ubidi_get_direction`, it means that the
-             source string contains both left-to-right
-             and right-to-left characters.
+             source string contains both left-to-right and right-to-left
+             characters.
              )doc")
       .value("UBIDI_NEUTRAL", UBIDI_NEUTRAL, R"doc(
              No strongly directional text.
 
-             As return value for :func:`ubidi_get_base_direction`, it means that
-             the source string is missing or empty,
-             or contains neither left-to-right nor right-to-left characters.
+             As return value for :func:`ubidi_get_base_direction`, it means
+             that the source string is missing or empty, or contains neither
+             left-to-right nor right-to-left characters.
              )doc")
       .export_values()
       .finalize();
@@ -109,7 +107,8 @@ UBiDiDirection values indicate the text direction.
   //
   py::native_enum<UBiDiReorderingMode>(m, "UBiDiReorderingMode", "enum.IntEnum",
                                        R"doc(
-UBiDiReorderingMode values indicate which variant of the Bidi algorithm to use.
+:class:`!UBiDiReorderingMode` values indicate which variant of the Bidi
+algorithm to use.
 
 .. seealso::
 
@@ -131,21 +130,18 @@ UBiDiReorderingMode values indicate which variant of the Bidi algorithm to use.
              )doc")
       .value("UBIDI_REORDER_RUNS_ONLY", UBIDI_REORDER_RUNS_ONLY, R"doc(
              Reorder runs only to transform a Logical LTR string to the
-             Logical RTL string with the same display, or
-             vice-versa.
+             Logical RTL string with the same display, or vice-versa.
 
              If this mode is set together with option
              :attr:`~UBiDiReorderingOption.UBIDI_OPTION_INSERT_MARKS`,
-             some Bidi controls in the source
-             text may be removed and other controls may be added to produce
-             the minimum combination which has the
-             required display.
+             some Bidi controls in the source text may be removed and other
+             controls may be added to produce the minimum combination which has
+             the required display.
              )doc")
       .value("UBIDI_REORDER_INVERSE_NUMBERS_AS_L",
              UBIDI_REORDER_INVERSE_NUMBERS_AS_L, R"doc(
              Visual to Logical algorithm which handles numbers like L (same
-             algorithm as selected by
-             ubidi_set_inverse(True).
+             algorithm as selected by ``ubidi_set_inverse(True)``.
              )doc")
       .value("UBIDI_REORDER_INVERSE_LIKE_DIRECT",
              UBIDI_REORDER_INVERSE_LIKE_DIRECT, R"doc(
@@ -165,24 +161,23 @@ UBiDiReorderingMode values indicate which variant of the Bidi algorithm to use.
   //
   py::native_enum<UBiDiReorderingOption>(m, "UBiDiReorderingOption",
                                          "enum.IntEnum", R"doc(
-UBiDiReorderingOption values indicate which options are specified to affect
-the Bidi algorithm.
+:class:`!UBiDiReorderingOption` values indicate which options are specified to
+affect the Bidi algorithm.
       )doc")
       .value("UBIDI_OPTION_DEFAULT", UBIDI_OPTION_DEFAULT, R"doc(
              Option value for :func:`ubidi_set_reordering_options`: disable
              all the options which can be set with this function.
              )doc")
       .value("UBIDI_OPTION_INSERT_MARKS", UBIDI_OPTION_INSERT_MARKS, R"doc(
-             Option bit for :func:`ubidi_set_reordering_options`: insert Bidi marks
-             (LRM or RLM) when needed to ensure
-             correct result of a reordering to a Logical order.
+             Option bit for :func:`ubidi_set_reordering_options`: insert Bidi
+             marks (LRM or RLM) when needed to ensure correct result of a
+             reordering to a Logical order.
 
              This option must be set or reset before calling
              :func:`ubidi_set_para`.
 
              This option is significant only with reordering modes which
-             generate a result with Logical order,
-             specifically:
+             generate a result with Logical order, specifically:
 
              - :attr:`~UBiDiReorderingMode.UBIDI_REORDER_RUNS_ONLY`
              - :attr:`~UBiDiReorderingMode.UBIDI_REORDER_INVERSE_NUMBERS_AS_L`
@@ -196,24 +191,21 @@ the Bidi algorithm.
              :func:`ubidi_write_reordered`.
 
              For other reordering modes, a minimum number of LRM or RLM
-             characters will be added to the source text
-             after reordering it so as to ensure round trip, i.e. when
-             applying the inverse reordering mode on the
-             resulting logical text with removal of Bidi marks (option
-             :attr:`~UBIDI_OPTION_REMOVE_CONTROLS` set before
+             characters will be added to the source text after reordering it so
+             as to ensure round trip, i.e., when applying the inverse
+             reordering mode on the resulting logical text with removal of Bidi
+             marks (option :attr:`~UBIDI_OPTION_REMOVE_CONTROLS` set before
              calling :func:`ubidi_set_para` or option
              :attr:`~UBIDI_REMOVE_BIDI_CONTROLS` in
-             :func:`ubidi_write_reordered`, the
-             result will be identical to the source text in the first
-             transformation.
+             :func:`ubidi_write_reordered`, the result will be identical to the
+             source text in the first transformation.
 
              This option will be ignored if specified together with option
-             :attr:`~UBIDI_OPTION_REMOVE_CONTROLS`. It
-             inhibits option :attr:`~UBIDI_REMOVE_BIDI_CONTROLS` in calls to
-             function :func:`ubidi_write_reordered` and it
-             implies option :attr:`~UBIDI_INSERT_LRM_FOR_NUMERIC` in calls to
-             function :func:`ubidi_write_reordered` if the
-             reordering mode is
+             :attr:`~UBIDI_OPTION_REMOVE_CONTROLS`. It inhibits option
+             :attr:`~UBIDI_REMOVE_BIDI_CONTROLS` in calls to function
+             :func:`ubidi_write_reordered` and it implies option
+             :attr:`~UBIDI_INSERT_LRM_FOR_NUMERIC` in calls to function
+             :func:`ubidi_write_reordered` if the reordering mode is
              :attr:`~UBiDiReorderingMode.UBIDI_REORDER_INVERSE_NUMBERS_AS_L`.
              )doc")
       .value("UBIDI_OPTION_REMOVE_CONTROLS", UBIDI_OPTION_REMOVE_CONTROLS,
@@ -225,9 +217,8 @@ the Bidi algorithm.
              :func:`ubidi_set_para`.
 
              This option nullifies option :attr:`~UBIDI_OPTION_INSERT_MARKS`.
-             It inhibits option
-             :attr:`~UBIDI_INSERT_LRM_FOR_NUMERIC` in calls to function
-             :func:`ubidi_write_reordered` and it implies option
+             It inhibits option :attr:`~UBIDI_INSERT_LRM_FOR_NUMERIC` in calls
+             to function :func:`ubidi_write_reordered` and it implies option
              :attr:`~UBIDI_REMOVE_BIDI_CONTROLS` in calls to that function.
              )doc")
       .value("UBIDI_OPTION_STREAMING", UBIDI_OPTION_STREAMING, R"doc(
@@ -237,27 +228,25 @@ the Bidi algorithm.
              This option must be set or reset before calling
              :func:`ubidi_set_para`.
 
-             This option specifies that the caller is interested in
-             processing large text object in parts. The
-             results of the successive calls are expected to be concatenated
-             by the caller. Only the call for the
-             last part will have this option bit off.
+             This option specifies that the caller is interested in processing
+             large text object in parts. The results of the successive calls
+             are expected to be concatenated by the caller. Only the call for
+             the last part will have this option bit off.
 
              When this option bit is on, :func:`ubidi_set_para` may process less
-             than the full source text in order to
-             truncate the text at a meaningful boundary. The caller should
-             call :func:`ubidi_get_processed_length`
-             immediately after calling :func:`ubidi_set_para` in order to
-             determine how much of the source text has been
-             processed. Source text beyond that length should be resubmitted
-             in following calls to :func:`ubidi_set_para`.
-             The processed length may be less than the length of the source
-             text if a character preceding the last
+             than the full source text in order to truncate the text at a
+             meaningful boundary. The caller should call
+             :func:`ubidi_get_processed_length` immediately after calling
+             :func:`ubidi_set_para` in order to determine how much of the
+             source text has been processed. Source text beyond that length
+             should be resubmitted in following calls to
+             :func:`ubidi_set_para`. The processed length may be less than the
+             length of the source text if a character preceding the last
              character of the source text constitutes a reasonable boundary
              (like a block separator) for text to be continued.
 
-             If the last character of the source text constitutes a
-             reasonable boundary, the whole text will be processed at once.
+             If the last character of the source text constitutes a reasonable
+             boundary, the whole text will be processed at once.
 
              If nowhere in the source text there exists such a reasonable
              boundary, the processed length will be zero.
@@ -274,11 +263,10 @@ the Bidi algorithm.
              the last part of the text.
 
              When the :attr:`UBIDI_OPTION_STREAMING` option is used, it is
-             recommended to call
-             :func:`ubidi_order_paragraphs_ltr` with argument
-             *order_paragraphs_ltr* set to ``True`` before calling
-             :func:`ubidi_set_para` so that later paragraphs may be concatenated to
-             previous paragraphs on the right.
+             recommended to call :func:`ubidi_order_paragraphs_ltr` with
+             argument *order_paragraphs_ltr* set to ``True`` before calling
+             :func:`ubidi_set_para` so that later paragraphs may be
+             concatenated to previous paragraphs on the right.
              )doc")
       .export_values()
       .finalize();
@@ -297,7 +285,7 @@ the Bidi algorithm.
     )doc");
 
   bccb.def(py::init<>(), R"doc(
-      Initialize a ``UBiDiClassCallback`` instance without a callback
+      Initialize a :class:`!UBiDiClassCallback` instance without a callback
       function.
       )doc")
       .def(py::init([](const icupy::ClassCallbackFunction &action,
@@ -306,7 +294,7 @@ the Bidi algorithm.
                  action, context.value_or(nullptr));
            }),
            py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UBiDiClassCallback`` instance with the specified
+      Initialize a :class:`!UBiDiClassCallback` instance with the specified
       callback function and the user context.
 
       .. important::
@@ -318,7 +306,8 @@ the Bidi algorithm.
       "__bool__",
       [](const icupy::UBiDiClassCallbackPtr &self) { return !self.empty(); },
       R"doc(
-      Return ``True`` if the ``UBiDiClassCallback`` has a callback function.
+      Return ``True`` if the :class:`!UBiDiClassCallback` has a callback
+      function.
       )doc");
 
   bccb.def(
@@ -390,7 +379,7 @@ the Bidi algorithm.
         return icupy::UBiDiClassCallbackPtr(pair);
       },
       py::arg("bidi"), R"doc(
-      Return the callback function for this ``UBiDi``.
+      Return the callback function for the :class:`UBiDi`.
 
       .. seealso::
 
@@ -665,12 +654,12 @@ the Bidi algorithm.
         return icupy::UBiDiClassCallbackPtr(pair);
       },
       py::arg("bidi"), py::arg("new_fn"), R"doc(
-      Set the new callback function to be used with this ``UBiDi``, and return
-      the old callback function.
+      Set the new callback function to be used with the :class:`UBiDi`, and
+      return the old callback function.
 
       .. important::
 
-         *new_fn* must outlive the ``UBiDi`` object.
+         *new_fn* must outlive the :class:`UBiDi` object.
 
       .. seealso::
 

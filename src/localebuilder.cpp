@@ -16,11 +16,11 @@ void init_localebuilder(py::module &m) {
       Build a :class:`Locale` instance from the values configured by the
       setters.
 
-      Unlike the :class:`Locale` constructor, ``LocaleBuilder`` checks if the
-      values configured via setters satisfy the syntax requirements defined in
-      the :class:`Locale` class. :class:`Locale` objects created by
-      ``LocaleBuilder`` are well-formed and can be transformed into well-formed
-      IETF BCP 47 language tags without losing any information.
+      Unlike the :class:`Locale` constructor, :class:`!LocaleBuilder` checks if
+      the values configured via setters satisfy the syntax requirements defined
+      in the :class:`Locale` class. :class:`Locale` objects created by
+      :class:`!LocaleBuilder` are well-formed and can be transformed into
+      well-formed IETF BCP 47 language tags without losing any information.
 
       .. seealso::
 
@@ -44,7 +44,7 @@ void init_localebuilder(py::module &m) {
       )doc");
 
   lb.def(py::init<>(), R"doc(
-      Initialize a ``LocaleBuilder`` instance as an empty builder.
+      Initialize a :class:`!LocaleBuilder` instance as an empty builder.
       )doc");
 
   lb.def(
@@ -53,13 +53,13 @@ void init_localebuilder(py::module &m) {
         return self.addUnicodeLocaleAttribute(attribute);
       },
       py::arg("attribute"), R"doc(
-      Add the Unicode locale attribute to this builder and return the builder
+      Add the Unicode locale attribute to the builder and return the builder
       itself.
+
+      *attribute* must be a non-empty string and must be well-formed.
 
       if *attribute* is already present in the builder, this method does
       nothing.
-
-      *attribute* must be a non-empty string and must be well-formed.
       )doc");
 
   lb.def(
@@ -73,7 +73,7 @@ void init_localebuilder(py::module &m) {
         return result;
       },
       R"doc(
-      Create a new :class:`Locale` instance from the values configured by the
+      Create a :class:`Locale` instance from the values configured by the
       setters.
 
       If any of the fields set by the setter are not well-formed, the status is
@@ -81,14 +81,14 @@ void init_localebuilder(py::module &m) {
       )doc");
 
   lb.def("clear", &LocaleBuilder::clear, R"doc(
-      Clear this builder and return the builder itself.
+      Clear the builder and return the builder itself.
 
       The internal :class:`UErrorCode` is also reset to
       :attr:`~UErrorCode.U_ZERO_ERROR`.
       )doc");
 
   lb.def("clear_extensions", &LocaleBuilder::clearExtensions, R"doc(
-      Clear the extensions from this builder and return the builder itself.
+      Clear the extensions from the builder and return the builder itself.
 
       The language, script, region, and variant fields are not affected by
       this method.
@@ -116,12 +116,12 @@ void init_localebuilder(py::module &m) {
         return self.removeUnicodeLocaleAttribute(attribute);
       },
       py::arg("attribute"), R"doc(
-      Remove the Unicode locale attribute from this builder and return the
+      Remove the Unicode locale attribute from the builder and return the
       builder itself.
 
-      If *attribute* is not present in the builder, this method does nothing.
-
       *attribute* must be a non-empty string and must be well-formed.
+
+      If *attribute* is not present in the builder, this method does nothing.
       )doc");
 
   lb.def(
@@ -129,8 +129,7 @@ void init_localebuilder(py::module &m) {
       [](LocaleBuilder &self, char key, const std::string &value)
           -> LocaleBuilder & { return self.setExtension(key, value); },
       py::arg("key"), py::arg("value"), R"doc(
-      Set the value of the specified extension key for this builder to the
-      specified value and return the builder itself.
+      Set the extension to the builder and return the builder itself.
 
       *key* is the extension key.
 
@@ -139,6 +138,19 @@ void init_localebuilder(py::module &m) {
       from the builder.
 
       *key* and *value* must be well-formed.
+
+      .. note::
+
+         The 'u' key is used for Unicode locale extensions. Setting a value for
+         this key replaces the existing Unicode locale key-type pairs with
+         those defined in the extension.
+
+      .. note::
+
+         The 'x' key is used for private-use codes. For the value of this key
+         to be well-formed, the subtag must have 1 to 8 alphanumeric
+         characters; it does not need to be 2 to 8 characters long, as is
+         generally the case.
 
       .. rubric:: Example
 
@@ -159,7 +171,7 @@ void init_localebuilder(py::module &m) {
         return self.setLanguage(language);
       },
       py::arg("language"), R"doc(
-      Set the language of this builder and return the builder itself.
+      Set the language to the builder and return the builder itself.
 
       If *language* is an empty string, the language in the builder is
       removed.
@@ -176,7 +188,7 @@ void init_localebuilder(py::module &m) {
         return self.setLanguageTag(tag);
       },
       py::arg("tag"), R"doc(
-      Reset this builder to match the specified IETF BCP 47 language tag and
+      Reset the builder to match the specified IETF BCP 47 language tag and
       return the builder itself.
 
       *tag* is a language tag defined in IETF BCP 47.
@@ -197,7 +209,7 @@ void init_localebuilder(py::module &m) {
         return self.setLocale(icupy::to_locale(locale));
       },
       py::arg("locale"), R"doc(
-      Reset this builder to match the specified locale and return the builder
+      Reset the builder to match the specified locale and return the builder
       itself.
 
       All fields of *locale* must be well-formed.
@@ -212,7 +224,7 @@ void init_localebuilder(py::module &m) {
         return self.setRegion(region);
       },
       py::arg("region"), R"doc(
-      Set the region of this builder and return the builder itself.
+      Set the region to the builder and return the builder itself.
 
       If *region* is an empty string, the region in the builder is removed.
 
@@ -228,7 +240,7 @@ void init_localebuilder(py::module &m) {
         return self.setScript(script);
       },
       py::arg("script"), R"doc(
-      Set the script of this builder and return the builder itself.
+      Set the script to the builder and return the builder itself.
 
       If *script* is an empty string, the script in the builder is removed.
 
@@ -245,8 +257,8 @@ void init_localebuilder(py::module &m) {
         return self.setUnicodeLocaleKeyword(key, type ? type->data() : nullptr);
       },
       py::arg("key"), py::arg("type"), R"doc(
-      Set the specified Unicode locale keyword to the specified Unicode locale
-      keyword type for this builder, and return the builder itself.
+      Set a pair of Unicode locale keyword and its type to the builder, and
+      return the builder itself.
 
       *key* is the Unicode locale keyword.
 
@@ -277,7 +289,7 @@ void init_localebuilder(py::module &m) {
         return self.setVariant(variant);
       },
       py::arg("variant"), R"doc(
-      Set the variant of this builder and return the builder itself.
+      Set the variant to the builder and return the builder itself.
 
       If *variant* is an empty string, the variant in the builder is removed.
 

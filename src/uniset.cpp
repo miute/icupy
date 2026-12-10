@@ -82,8 +82,8 @@ match.
   //
   py::class_<UnicodeFilter, UnicodeFunctor, UnicodeMatcher>(m, "UnicodeFilter",
                                                             R"doc(
-      ``UnicodeFilter`` defines a protocol for selecting a subset of the full
-      range (U+0000 to U+10FFFF) of Unicode characters.
+      :class:`!UnicodeFilter` defines a protocol for selecting a subset of the
+      full range (U+0000 to U+10FFFF) of Unicode characters.
 
       .. seealso::
 
@@ -223,7 +223,7 @@ match.
         return UnicodeSet::MAX_VALUE;
       },
       R"doc(
-      Maximum value that can be stored in ``UnicodeSet``.
+      Maximum value that can be stored in :class:`!UnicodeSet`.
       )doc");
 
   us.def_property_readonly_static(
@@ -232,16 +232,16 @@ match.
         return UnicodeSet::MIN_VALUE;
       },
       R"doc(
-      Minimum value that can be stored in ``UnicodeSet``.
+      Minimum value that can be stored in :class:`!UnicodeSet`.
       )doc");
 
   us.def(py::init<>(), R"doc(
-      Initialize a ``UnicodeSet`` instance as an empty set.
+      Initialize a :class:`!UnicodeSet` instance as an empty set.
       )doc")
       .def(py::init<UChar32, UChar32>(), py::arg("start"), py::arg("end"),
            R"doc(
-      Initialize a ``UnicodeSet`` instance with the characters in the specified
-      range.
+      Initialize a :class:`!UnicodeSet` instance with the characters in the
+      specified range.
 
       *start* is the first character of the range, inclusive.
 
@@ -259,9 +259,9 @@ match.
              return result;
            }),
            py::arg("pattern"), R"doc(
-      Initialize a ``UnicodeSet`` instance with the specified pattern.
+      Initialize a :class:`!UnicodeSet` instance with the specified pattern.
 
-      *pattern* is a string that specify the characters within the set.
+      *pattern* is a string that specify the characters in the set.
       For more information about the syntax of the pattern language, see the
       `ICU User Guide: UnicodeSet
       <https://unicode-org.github.io/icu/userguide/strings/unicodeset.html#unicodeset>`__ and
@@ -282,28 +282,30 @@ match.
            }),
            py::arg("pattern"), py::arg("pos"), py::arg("options"),
            py::arg("symbols") = std::nullopt, R"doc(
-      Initialize a ``UnicodeSet`` instance with the specified pattern.
+      Initialize a :class:`!UnicodeSet` instance with the specified pattern.
 
-      *pattern* is a string that specify the characters within the set.
+      *pattern* is a string that specify the characters in the set.
       For more information about the syntax of the pattern language, see the
       `ICU User Guide: UnicodeSet
       <https://unicode-org.github.io/icu/userguide/strings/unicodeset.html#unicodeset>`__ and
       the C++ API reference: `icu::UnicodeSet
       <https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classicu_1_1UnicodeSet.html#details>`__.
 
-      *pos* is the position within the pattern to start parsing. After this
-      call, it is updated to the position after the last parsed character.
+      *pos* is a :class:`ParsePosition` object used to keep track of the
+      parsing position. On input, it indicates the start position for parsing
+      the pattern. On output, it is updated to the position after the last
+      parsed character. If parsing fails, *pos* will remain unchanged.
 
-      *options* is a bitmask to apply to the pattern. Valid options are
+      *options* is a bitmask applied to the pattern. Valid options are
       :attr:`USET_IGNORE_SPACE` and one of the following:
       :attr:`USET_CASE_INSENSITIVE`, :attr:`USET_ADD_CASE_MAPPINGS`, or
       :attr:`USET_SIMPLE_CASE_INSENSITIVE`.
 
       *symbols* is a symbol table that maps variable names to values and maps
-      substitution characters to ``UnicodeSet``.
+      substitution characters to :class:`!UnicodeSet`.
       )doc")
       .def(py::init<const UnicodeSet &>(), py::arg("other"), R"doc(
-      Initialize a ``UnicodeSet`` instance from a copy of *other*.
+      Initialize a :class:`!UnicodeSet` instance from a copy of *other*.
       )doc");
 
   us.def(
@@ -540,7 +542,7 @@ match.
 
       The previous contents of this set are lost.
 
-      *prop* is a property and must be one of the following:
+      *prop* is a property and must be in
       [:attr:`~UProperty.UCHAR_BINARY_START`,
       :attr:`~UProperty.UCHAR_BINARY_LIMIT`),
       [:attr:`~UProperty.UCHAR_INT_START`,
@@ -548,7 +550,7 @@ match.
       [:attr:`~UProperty.UCHAR_MASK_START`,
       :attr:`~UProperty.UCHAR_MASK_LIMIT`).
 
-      *value* must be
+      *value* must be in
       [*u_get_int_property_min_value(prop)*,
       *u_get_int_property_max_value(prop)*].
       However, if *prop* is :attr:`~UProperty.UCHAR_GENERAL_CATEGORY_MASK`,
@@ -583,23 +585,25 @@ match.
 
       The previous contents of this set are lost.
 
-      *pattern* is a string that specify the characters within the set.
+      *pattern* is a string that specify the characters in the set.
       For more information about the syntax of the pattern language, see the
       `ICU User Guide: UnicodeSet
       <https://unicode-org.github.io/icu/userguide/strings/unicodeset.html#unicodeset>`__ and
       the C++ API reference: `icu::UnicodeSet
       <https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classicu_1_1UnicodeSet.html#details>`__.
 
-      *pos* is the position within the pattern to start parsing. After this
-      call, it is updated to the position after the last parsed character.
+      *pos* is a :class:`ParsePosition` object used to keep track of the
+      parsing position. On input, it indicates the start position for parsing
+      the pattern. On output, it is updated to the position after the last
+      parsed character. If parsing fails, *pos* will remain unchanged.
 
-      *options* is a bitmask to apply to the pattern. Valid options are
+      *options* is a bitmask applied to the pattern. Valid options are
       :attr:`USET_IGNORE_SPACE` and one of the following:
       :attr:`USET_CASE_INSENSITIVE`, :attr:`USET_ADD_CASE_MAPPINGS`, or
       :attr:`USET_SIMPLE_CASE_INSENSITIVE`.
 
       *symbols* is a symbol table that maps variable names to values and maps
-      substitution characters to ``UnicodeSet``.
+      substitution characters to :class:`!UnicodeSet`.
       )doc")
       .def(
           "apply_pattern",
@@ -620,7 +624,7 @@ match.
 
       The previous contents of this set are lost.
 
-      *pattern* is a string that specify the characters within the set.
+      *pattern* is a string that specify the characters in the set.
       For more information about the syntax of the pattern language, see the
       `ICU User Guide: UnicodeSet
       <https://unicode-org.github.io/icu/userguide/strings/unicodeset.html#unicodeset>`__ and
@@ -693,6 +697,7 @@ match.
 
       .. seealso::
 
+         :meth:`.clone`
          :meth:`.freeze`
          :meth:`.is_frozen`
       )doc");
@@ -947,7 +952,7 @@ match.
         return UnicodeSet::createFrom(icupy::to_unistr(s));
       },
       py::arg("s"), R"doc(
-      Create a new ``UnicodeSet`` instance from a multi-character string.
+      Create a new :class:`!UnicodeSet` instance from a multi-character string.
 
       .. rubric:: Example
 
@@ -964,7 +969,8 @@ match.
         return UnicodeSet::createFromAll(icupy::to_unistr(s));
       },
       py::arg("s"), R"doc(
-      Create a new ``UnicodeSet`` instance from each character in the string.
+      Create a new :class:`!UnicodeSet` instance from each character in the
+      string.
 
       .. rubric:: Example
 
@@ -990,7 +996,8 @@ match.
         "from_uset",
         [](icupy::ConstUSetPtr &uset) { return UnicodeSet::fromUSet(uset); },
         py::return_value_policy::reference, py::arg("uset"), R"doc(
-      Create a ``UnicodeSet`` instance from an immutable ``USet`` object.
+      Create a :class:`!UnicodeSet` instance from an immutable
+      :class:`USet <ImmutableUSet>` object.
 
       .. important::
 
@@ -1000,7 +1007,8 @@ match.
           "from_uset",
           [](icupy::USetPtr &uset) { return UnicodeSet::fromUSet(uset); },
           py::return_value_policy::reference, py::arg("uset"), R"doc(
-      Create a ``UnicodeSet`` instance from a mutable ``USet`` object.
+      Create a :class:`!UnicodeSet` instance from a mutable :class:`USet`
+      object.
 
       .. important::
 
@@ -1175,7 +1183,7 @@ match.
       py::arg("pattern"), py::arg("pos"), R"doc(
       Return ``True`` if the position specified by *pos* within the pattern
       specified by *pattern* appears to be the starting position of a
-      ``UnicodeSet`` pattern, ``False`` otherwise.
+      :class:`!UnicodeSet` pattern, ``False`` otherwise.
 
       *pattern* is a string to be checked.
 
@@ -1282,8 +1290,8 @@ match.
 
       .. note::
 
-         ``size()`` is slower than :meth:`.get_range_count` because it counts
-         all code points in the range.
+         :meth:`!size` is slower than :meth:`.get_range_count` because it
+         counts all code points in the range.
 
       .. seealso::
 
@@ -1436,11 +1444,11 @@ match.
         return std::make_unique<icupy::USetPtr>(uset);
       },
       R"doc(
-      Convert this set to a mutable ``USet`` object and return it.
+      Convert this set to a mutable :class:`USet` object and return it.
 
       .. important::
 
-         The set object must outlive the returned ``USet`` object.
+         The set object must outlive the returned :class:`USet` object.
       )doc");
 
   us.def_property_readonly_static("IGNORE_SPACE",

@@ -13,7 +13,7 @@ The error code is used by ICU4C functions to report errors.
 .. seealso::
 
    :class:`ErrorCode`
-   :class:`ICUError`
+   :exc:`ICUError`
       )doc")
       .value("U_USING_FALLBACK_WARNING", U_USING_FALLBACK_WARNING, R"doc(
              A resource bundle lookup returned a fallback result (not an

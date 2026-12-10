@@ -130,10 +130,10 @@ void init_stsearch(py::module &m) {
       )doc");
 
   si.def(py::init<const PySearchIterator &>(), py::arg("other"), R"doc(
-      Initialize a ``SearchIterator`` instance from a copy of *other*.
+      Initialize a :class:`!SearchIterator` instance from a copy of *other*.
       )doc")
       .def(py::init<>(), R"doc(
-      Initialize a ``SearchIterator`` instance with the default values.
+      Initialize a :class:`!SearchIterator` instance with the default values.
 
       .. important::
 
@@ -145,17 +145,17 @@ void init_stsearch(py::module &m) {
                  icupy::to_unistr(text), breakiter.value_or(nullptr));
            }),
            py::arg("text"), py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``SearchIterator`` instance with the specified text and
-      break iterator.
+      Initialize a :class:`!SearchIterator` instance with the specified text
+      and break iterator.
 
       *text* is the target text to be searched.
 
       *breakiter* is a :class:`BreakIterator` used to restrict the positions
-      where matches are detected. If :meth:`.handle_next` or
-      :meth:`.handle_prev` finds a match, but the start or end index of that
+      where matches are detected. If :meth:`._handle_next` or
+      :meth:`._handle_prev` finds a match, but the start or end index of that
       match does not match the boundaries specified by the
-      :class:`BreakIterator`, the match is rejected, and :meth:`.handle_next`
-      or :meth:`.handle_prev` is called again;
+      :class:`BreakIterator`, the match is rejected, and :meth:`._handle_next`
+      or :meth:`._handle_prev` is called again;
       If *breakiter* is ``None``, no break detection is attempted.
 
       .. important::
@@ -172,17 +172,17 @@ void init_stsearch(py::module &m) {
                  text, breakiter.value_or(nullptr));
            }),
            py::arg("text"), py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``SearchIterator`` instance with the specified text and
-      break iterator.
+      Initialize a :class:`!SearchIterator` instance with the specified text
+      and break iterator.
 
       *text* is the target text to be searched.
 
       *breakiter* is a :class:`BreakIterator` used to restrict the positions
-      where matches are detected. If :meth:`.handle_next` or
-      :meth:`.handle_prev` finds a match, but the start or end index of that
+      where matches are detected. If :meth:`._handle_next` or
+      :meth:`._handle_prev` finds a match, but the start or end index of that
       match does not match the boundaries specified by the
-      :class:`BreakIterator`, the match is rejected, and :meth:`.handle_next`
-      or :meth:`.handle_prev` is called again;
+      :class:`BreakIterator`, the match is rejected, and :meth:`._handle_next`
+      or :meth:`._handle_prev` is called again;
       If *breakiter* is ``None``, no break detection is attempted.
 
       .. important::
@@ -606,9 +606,9 @@ void init_stsearch(py::module &m) {
       py::arg("breakiter"), R"doc(
       Set the break iterator to be used by this search iterator.
 
-      ``BreakIterator`` is used to limit the points at which matches are
+      :class:`BreakIterator` is used to limit the points at which matches are
       detected. If a match is found but its start or end index does not fall
-      within the boundaries defined by ``BreakIterator``, that match is
+      within the boundaries defined by :class:`BreakIterator`, that match is
       rejected and the search continues for another match. If *breakiter* is
       ``None``, no breaks are detected.
 
@@ -759,8 +759,8 @@ void init_stsearch(py::module &m) {
         }),
         py::arg("pattern"), py::arg("text"), py::arg("locale"),
         py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``StringSearch`` instance with the specified pattern, text,
-      locale, and break iterator.
+      Initialize a :class:`!StringSearch` instance with the specified pattern,
+      text, locale, and break iterator.
 
       *pattern* is the string that this instance will search for.
 
@@ -795,8 +795,8 @@ void init_stsearch(py::module &m) {
           }),
           py::arg("pattern"), py::arg("text"), py::arg("coll").none(false),
           py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``StringSearch`` instance with the specified pattern, text,
-      collator, and break iterator.
+      Initialize a :class:`!StringSearch` instance with the specified pattern,
+      text, collator, and break iterator.
 
       *pattern* is the string that this instance will search for.
 
@@ -831,8 +831,8 @@ void init_stsearch(py::module &m) {
           }),
           py::arg("pattern"), py::arg("text"), py::arg("locale"),
           py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``StringSearch`` instance with the specified pattern, text,
-      locale, and break iterator.
+      Initialize a :class:`!StringSearch` instance with the specified pattern,
+      text, locale, and break iterator.
 
       *pattern* is the string that this instance will search for.
 
@@ -866,8 +866,8 @@ void init_stsearch(py::module &m) {
           }),
           py::arg("pattern"), py::arg("text"), py::arg("coll").none(false),
           py::arg("breakiter") = std::nullopt, R"doc(
-      Initialize a ``StringSearch`` instance with the specified pattern, text,
-      collator, and break iterator.
+      Initialize a :class:`!StringSearch` instance with the specified pattern,
+      text, collator, and break iterator.
 
       *pattern* is the string that this instance will search for.
 
@@ -888,7 +888,7 @@ void init_stsearch(py::module &m) {
       .def(
           // [5] StringSearch::StringSearch
           py::init<const StringSearch &>(), py::arg("other"), R"doc(
-      Initialize a ``StringSearch`` instance from a copy of *other*.
+      Initialize a :class:`!StringSearch` instance from a copy of *other*.
       )doc");
 
   ss.def("__copy__", &StringSearch::clone, R"doc(

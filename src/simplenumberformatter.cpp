@@ -26,9 +26,9 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
       Special :class:`NumberFormatter` focused on smaller binary size and
       memory use.
 
-      SimpleNumberFormatter is capable of basic number formatting, including
-      grouping separators, sign display, and rounding. It is not capable of
-      currencies, compact notation, or units.
+      :class:`!SimpleNumberFormatter` is capable of basic number formatting,
+      including grouping separators, sign display, and rounding. It is not
+      capable of currencies, compact notation, or units.
 
       .. rubric:: Example
 
@@ -45,7 +45,7 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
   // class icu::number::SimpleNumber
   //
   sn.def(py::init<>(), R"doc(
-      Initialize a ``SimpleNumber`` instance as an empty ``SimpleNumber``.
+      Initialize a :class:`!SimpleNumber` instance with an empty value.
 
       .. note::
 
@@ -63,7 +63,7 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
         return result;
       },
       py::arg("value"), R"doc(
-      Create a new ``SimpleNumber`` instance from a 64-bit integer.
+      Create a new :class:`!SimpleNumber` instance from a 64-bit integer.
       )doc");
 
   sn.def(
@@ -182,14 +182,14 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
   // class icu::number::SimpleNumberFormatter
   //
   fmt.def(py::init<>(), R"doc(
-      Initialize a ``SimpleNumberFormatter`` instance as a non-functional
-      ``SimpleNumberFormatter``.
+      Initialize a :class:`!SimpleNumberFormatter` instance as a non-functional
+      number formatter.
 
       .. note::
 
          Use :meth:`.for_locale`, :meth:`.for_locale_and_grouping_strategy`, or
          :meth:`.for_locale_and_symbols_and_grouping_strategy` instead to
-         create a functional ``SimpleNumberFormatter``.
+         create a functional :class:`!SimpleNumberFormatter`.
       )doc");
 
   fmt.def_static(
@@ -204,7 +204,7 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
         return result;
       },
       py::arg("locale"), R"doc(
-      Create a new ``SimpleNumberFormatter`` instance with the specified
+      Create a new :class:`!SimpleNumberFormatter` instance with the specified
       locale's defaults.
       )doc");
 
@@ -221,8 +221,8 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
         return result;
       },
       py::arg("locale"), py::arg("grouping_strategy"), R"doc(
-      Create a new ``SimpleNumberFormatter`` instance with the specified
-      locale's defaults and the specified grouping strategy.
+      Create a new :class:`!SimpleNumberFormatter` instance with the specified
+      locale's defaults and grouping strategy.
       )doc");
 
   fmt.def_static(
@@ -242,9 +242,8 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
       },
       py::arg("locale"), py::arg("symbols"), py::arg("grouping_strategy"),
       R"doc(
-      Create a new ``SimpleNumberFormatter`` instance with the specified
-      locale's defaults, the specified symbols, and the specified grouping
-      strategy.
+      Create a new :class:`!SimpleNumberFormatter` instance with the specified
+      locale's defaults, symbols, and grouping strategy.
 
       .. important::
 
@@ -262,11 +261,11 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
         return result;
       },
       py::arg("value"), R"doc(
-      Format a value using this ``SimpleNumberFormatter``.
+      Format the specified value using this number formatter.
 
       .. important::
 
-         *value* is consumed. A new :class:`SimpleNumber` object should be
+         *value* is "consumed". A new :class:`SimpleNumber` object should be
          created for every formatting operation.
       )doc");
 
@@ -281,9 +280,11 @@ void init_simplenumberformatter(py::module & /* m */, py::module &m2) {
         return result;
       },
       py::arg("value"), R"doc(
-      Format a 64-bit integer value using this ``SimpleNumberFormatter``.
+      Format the specified 64-bit integer value using this number formatter.
 
-      For more control over the formatting, use :class:`SimpleNumber`.
+      .. note::
+
+         For more control over the formatting, use :class:`SimpleNumber`.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 73)
 }

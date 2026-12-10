@@ -12,8 +12,7 @@ Bit set to modify the :class:`IDNA` processing and error checking.
 
 .. warning::
 
-   ``UIDNAOption`` is not standard. Do not use the fully qualified name as
-   this name may change in the future.
+   Do not use the fully qualified name. It may change without notice.
       )doc")
       .value("UIDNA_DEFAULT", UIDNA_DEFAULT, R"doc(
              Default options value: UTS #46 nontransitional processing.
@@ -118,8 +117,7 @@ Bit set indicating :class:`IDNA` processing errors.
 
 .. warning::
 
-   ``UIDNAError`` is not standard. Do not use the fully qualified name as
-   this name may change in the future.
+   Do not use the fully qualified name. It may change without notice.
       )doc")
       .value("UIDNA_ERROR_EMPTY_LABEL", UIDNA_ERROR_EMPTY_LABEL, R"doc(
              A non-final domain name label (or the whole domain name) is empty.
@@ -127,18 +125,18 @@ Bit set indicating :class:`IDNA` processing errors.
       .value("UIDNA_ERROR_LABEL_TOO_LONG", UIDNA_ERROR_LABEL_TOO_LONG, R"doc(
              A domain name label is longer than 63 bytes.
 
-             (See STD13/RFC1034 3.1. Name space specifications and
-             terminology.) This is only checked in ToASCII operations, and only
-             if the output label is all-ASCII.
+             This is only checked in ToASCII operations, and only if the output
+             label is all-ASCII.
+             For more information, see STD13/:rfc:`1034#section-3.1`.
              )doc")
       .value("UIDNA_ERROR_DOMAIN_NAME_TOO_LONG",
              UIDNA_ERROR_DOMAIN_NAME_TOO_LONG,
              R"doc(
              A domain name is longer than 255 bytes in its storage form.
 
-             (See STD13/RFC1034 3.1. Name space specifications and
-             terminology.) This is only checked in ToASCII operations, and only
-             if the output domain name is all-ASCII.
+             This is only checked in ToASCII operations, and only if the output
+             domain name is all-ASCII.
+             For more information, see STD13/:rfc:`1034#section-3.1`.
              )doc")
       .value("UIDNA_ERROR_LEADING_HYPHEN", UIDNA_ERROR_LEADING_HYPHEN,
              R"doc(
@@ -191,7 +189,8 @@ Bit set indicating :class:`IDNA` processing errors.
              punctuation characters.
 
              Some punctuation characters "Would otherwise have been DISALLOWED"
-             but are allowed in certain contexts. (RFC 5892)
+             but are allowed in certain contexts.
+             For more information, see :rfc:`5892`.
              )doc")
 #if (U_ICU_VERSION_MAJOR_NUM >= 49)
       .value("UIDNA_ERROR_CONTEXTO_DIGITS", UIDNA_ERROR_CONTEXTO_DIGITS, R"doc(

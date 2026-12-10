@@ -72,11 +72,31 @@ generated from :class:`Collator` objects.
 
    :class:`UColAttributeValue`
       )doc")
-      .value("PRIMARY", Collator::PRIMARY, "")
-      .value("SECONDARY", Collator::SECONDARY, "")
-      .value("TERTIARY", Collator::TERTIARY, "")
-      .value("QUATERNARY", Collator::QUATERNARY, "")
-      .value("IDENTICAL", Collator::IDENTICAL, "")
+      .value("PRIMARY", Collator::PRIMARY, R"doc(
+             Primary collation strength.
+
+             Same as :attr:`~icupy.icu.UColAttributeValue.UCOL_PRIMARY`.
+             )doc")
+      .value("SECONDARY", Collator::SECONDARY, R"doc(
+             Secondary collation strength.
+
+             Same as :attr:`~icupy.icu.UColAttributeValue.UCOL_SECONDARY`.
+             )doc")
+      .value("TERTIARY", Collator::TERTIARY, R"doc(
+             Default collation strength (tertiary).
+
+             Same as :attr:`~icupy.icu.UColAttributeValue.UCOL_TERTIARY`.
+             )doc")
+      .value("QUATERNARY", Collator::QUATERNARY, R"doc(
+             Quaternary collation strength.
+
+             Same as :attr:`~icupy.icu.UColAttributeValue.UCOL_QUATERNARY`.
+             )doc")
+      .value("IDENTICAL", Collator::IDENTICAL, R"doc(
+             Identical collation strength.
+
+             Same as :attr:`~icupy.icu.UColAttributeValue.UCOL_IDENTICAL`.
+             )doc")
       .export_values()
       .finalize();
 
@@ -91,9 +111,27 @@ Enum returned by :meth:`Collator.compare` method.
 
    Use :class:`UCollationResult` instead.
       )doc")
-      .value("LESS", Collator::LESS, "")
-      .value("EQUAL", Collator::EQUAL, "")
-      .value("GREATER", Collator::GREATER, "")
+      .value("LESS", Collator::LESS, R"doc(
+             string a < string b.
+
+             .. version-deprecated:: ICU2.6
+
+                Use :attr:`~icupy.icu.UCollationResult.UCOL_LESS` instead.
+             )doc")
+      .value("EQUAL", Collator::EQUAL, R"doc(
+             string a == string b.
+
+             .. version-deprecated:: ICU2.6
+
+                Use :attr:`~icupy.icu.UCollationResult.UCOL_EQUAL` instead.
+             )doc")
+      .value("GREATER", Collator::GREATER, R"doc(
+             string a > string b.
+
+             .. version-deprecated:: ICU2.6
+
+                Use :attr:`~icupy.icu.UCollationResult.UCOL_GREATER` instead.
+             )doc")
       .export_values()
       .finalize();
 
@@ -253,7 +291,7 @@ Enum returned by :meth:`Collator.compare` method.
             return result;
           },
           py::arg("loc"), R"doc(
-      Create a new ``Collator`` instance with the specified locale.
+      Create a new :class:`!Collator` instance with the specified locale.
       )doc")
       .def_static(
           "create_instance",
@@ -266,7 +304,7 @@ Enum returned by :meth:`Collator.compare` method.
             return result;
           },
           R"doc(
-      Create a new ``Collator`` instance with the current default locale.
+      Create a new :class:`!Collator` instance with the current default locale.
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 76)
@@ -563,9 +601,9 @@ Enum returned by :meth:`Collator.compare` method.
 
       *locale* is the requested locale.
 
-      If *commonly_used* is ``True``, returns only the values commonly used in
-      the specified locale, in preferred order. Otherwise, returns all values
-      available for the locale.
+      *commonly_used* can be set to ``True`` to return only commonly used
+      values within the specified locale, in preferred order. Otherwise, it
+      will return all available values for that locale.
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 53)
@@ -642,7 +680,7 @@ Enum returned by :meth:`Collator.compare` method.
 
       .. note::
 
-         The returned sort key can be used as ``key`` parameter for
+         The returned sort key can be used as *key* parameter for
          :py:func:`sorted` or :py:meth:`list.sort`.
       )doc");
 
@@ -683,7 +721,7 @@ Enum returned by :meth:`Collator.compare` method.
         return icupy::VersionInfo(info);
       },
       R"doc(
-      Return the version information for a ``Collator``.
+      Return the version information for a :class:`!Collator`.
       )doc");
 
   coll.def(
@@ -867,7 +905,8 @@ Enum returned by :meth:`Collator.compare` method.
             return result;
           }),
           py::arg("rules"), R"doc(
-      Initialize a ``RuleBasedCollator`` instance with the specified rules.
+      Initialize a :class:`!RuleBasedCollator` instance with the specified
+      rules.
       )doc")
       .def(py::init([](const icupy::UnicodeStringVariant &rules,
                        Collator::ECollationStrength collation_strength) {
@@ -880,8 +919,8 @@ Enum returned by :meth:`Collator.compare` method.
              return result;
            }),
            py::arg("rules"), py::arg("collation_strength"), R"doc(
-      Initialize a ``RuleBasedCollator`` instance with the specified rules and
-      collation strength.
+      Initialize a :class:`!RuleBasedCollator` instance with the specified
+      rules and collation strength.
       )doc")
       .def(py::init([](const icupy::UnicodeStringVariant &rules,
                        UColAttributeValue decomposition_mode) {
@@ -894,8 +933,8 @@ Enum returned by :meth:`Collator.compare` method.
              return result;
            }),
            py::arg("rules"), py::arg("decomposition_mode"), R"doc(
-      Initialize a ``RuleBasedCollator`` instance with the specified rules and
-      decomposition mode.
+      Initialize a :class:`!RuleBasedCollator` instance with the specified
+      rules and decomposition mode.
       )doc")
       .def(py::init([](const icupy::UnicodeStringVariant &rules,
                        Collator::ECollationStrength collation_strength,
@@ -911,11 +950,11 @@ Enum returned by :meth:`Collator.compare` method.
            }),
            py::arg("rules"), py::arg("collation_strength"),
            py::arg("decomposition_mode"), R"doc(
-      Initialize a ``RuleBasedCollator`` instance with the specified rules,
-      collation strength, and decomposition mode.
+      Initialize a :class:`!RuleBasedCollator` instance with the specified
+      rules, collation strength, and decomposition mode.
       )doc")
       .def(py::init<const RuleBasedCollator &>(), py::arg("other"), R"doc(
-      Initialize a ``RuleBasedCollator`` instance from a copy of *other*.
+      Initialize a :class:`!RuleBasedCollator` instance from a copy of *other*.
       )doc")
       .def(py::init([](const py::buffer &bin, int32_t length,
                        const RuleBasedCollator *base) {
@@ -934,8 +973,8 @@ Enum returned by :meth:`Collator.compare` method.
            }),
            py::arg("bin"), py::arg("length"), py::arg("base").none(false),
            R"doc(
-      Initialize a ``RuleBasedCollator`` instance using a binary image and a base
-      collator for searching untailored characters.
+      Initialize a :class:`!RuleBasedCollator` instance using a binary image
+      and a base collator for searching untailored characters.
 
       .. important::
 

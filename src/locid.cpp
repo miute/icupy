@@ -15,7 +15,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
   // class icu::Locale
   //
   loc.def(py::init<>(), R"doc(
-      Initialize a ``Locale`` instance with the default locale.
+      Initialize a :class:`!Locale` instance with the default locale.
 
       .. seealso::
 
@@ -34,8 +34,8 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
            py::arg("language"), py::arg("country") = std::nullopt,
            py::arg("variant") = std::nullopt,
            py::arg("keywords_and_values") = std::nullopt, R"doc(
-      Initialize a ``Locale`` instance with the specified language, country,
-      variant, and keyword-value pairs.
+      Initialize a :class:`!Locale` instance with the specified language,
+      country, variant, and keyword-value pairs.
 
       *language* is a lowercase two- or three-letter ISO-639 code, the
       ICU-style locale (e.g., "en_US"), or ``None``. If the ICU-style locale or
@@ -57,7 +57,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
          :meth:`.get_default`
       )doc")
       .def(py::init<const Locale &>(), py::arg("other"), R"doc(
-      Initialize a ``Locale`` instance from a copy of *other*.
+      Initialize a :class:`!Locale` instance from a copy of *other*.
       )doc");
 
   loc.def("__copy__", &Locale::clone, R"doc(
@@ -120,9 +120,9 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       R"doc(
       Add likely subtags to this locale.
 
-      If this ``Locale`` is already in the maximum form, is invalid, or
-      there is no data available to maximize it, the ``Locale`` will not be
-      changed.
+      If this :class:`!Locale` is already in the maximum form, is invalid, or
+      there is no data available to maximize it, the :class:`!Locale` will not
+      be changed.
 
       For details, see
       https://www.unicode.org/reports/tr35/#likely-subtags.
@@ -159,7 +159,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
         return Locale::createCanonical(name.data());
       },
       py::arg("name"), R"doc(
-      Create a new ``Locale`` instance using a canonicalized string in
+      Create a new :class:`!Locale` instance using a canonicalized string in
       accordance with CLDR.
       )doc");
 
@@ -169,7 +169,8 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
         return Locale::createFromName(name ? name->data() : nullptr);
       },
       py::arg("name"), R"doc(
-      Create a new ``Locale`` instance using a minimally canonicalized string.
+      Create a new :class:`!Locale` instance using a minimally canonicalized
+      string.
 
       If *name* is ``None``, the default locale will be used.
       )doc");
@@ -224,7 +225,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
         return result;
       },
       py::arg("tag"), R"doc(
-      Create a new ``Locale`` instance from the BCP 47 language tag.
+      Create a new :class:`!Locale` instance from the BCP 47 language tag.
 
       .. seealso::
 
@@ -258,19 +259,19 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_canada", &Locale::getCanada, R"doc(
-      Return a ``Locale`` instance for English (Canada).
+      Return a :class:`!Locale` instance for English (Canada).
       )doc");
 
   loc.def_static("get_canada_french", &Locale::getCanadaFrench, R"doc(
-      Return a ``Locale`` instance for French (Canada).
+      Return a :class:`!Locale` instance for French (Canada).
       )doc");
 
   loc.def_static("get_china", &Locale::getChina, R"doc(
-      Return a ``Locale`` instance for Chinese (China).
+      Return a :class:`!Locale` instance for Chinese (China).
       )doc");
 
   loc.def_static("get_chinese", &Locale::getChinese, R"doc(
-      Return a ``Locale`` instance for Chinese.
+      Return a :class:`!Locale` instance for Chinese.
       )doc");
 
   loc.def("get_country", &Locale::getCountry, R"doc(
@@ -278,7 +279,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_default", &Locale::getDefault, R"doc(
-      Return the current default ``Locale`` instance.
+      Return the current default :class:`!Locale` instance.
 
       .. seealso::
 
@@ -419,23 +420,23 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_english", &Locale::getEnglish, R"doc(
-      Return a ``Locale`` instance for English.
+      Return a :class:`!Locale` instance for English.
       )doc");
 
   loc.def_static("get_france", &Locale::getFrance, R"doc(
-      Return a ``Locale`` instance for French (France).
+      Return a :class:`!Locale` instance for French (France).
       )doc");
 
   loc.def_static("get_french", &Locale::getFrench, R"doc(
-      Return a ``Locale`` instance for French.
+      Return a :class:`!Locale` instance for French.
       )doc");
 
   loc.def_static("get_german", &Locale::getGerman, R"doc(
-      Return a ``Locale`` instance for German.
+      Return a :class:`!Locale` instance for German.
       )doc");
 
   loc.def_static("get_germany", &Locale::getGermany, R"doc(
-      Return a ``Locale`` instance for German (Germany).
+      Return a :class:`!Locale` instance for German (Germany).
       )doc");
 
   loc.def("get_iso3_country", &Locale::getISO3Country, R"doc(
@@ -475,19 +476,19 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_italian", &Locale::getItalian, R"doc(
-      Return a ``Locale`` instance for Italian.
+      Return a :class:`!Locale` instance for Italian.
       )doc");
 
   loc.def_static("get_italy", &Locale::getItaly, R"doc(
-      Return a ``Locale`` instance for Italian (Italy).
+      Return a :class:`!Locale` instance for Italian (Italy).
       )doc");
 
   loc.def_static("get_japan", &Locale::getJapan, R"doc(
-      Return a ``Locale`` instance for Japanese (Japan).
+      Return a :class:`!Locale` instance for Japanese (Japan).
       )doc");
 
   loc.def_static("get_japanese", &Locale::getJapanese, R"doc(
-      Return a ``Locale`` instance for Japanese.
+      Return a :class:`!Locale` instance for Japanese.
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 63)
@@ -556,11 +557,11 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
 #endif // (U_ICU_VERSION_MAJOR_NUM < 63)
 
   loc.def_static("get_korea", &Locale::getKorea, R"doc(
-      Return a ``Locale`` instance for Korean (South Korea).
+      Return a :class:`!Locale` instance for Korean (South Korea).
       )doc");
 
   loc.def_static("get_korean", &Locale::getKorean, R"doc(
-      Return a ``Locale`` instance for Korean.
+      Return a :class:`!Locale` instance for Korean.
       )doc");
 
   loc.def("get_language", &Locale::getLanguage, R"doc(
@@ -581,7 +582,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_prc", &Locale::getPRC, R"doc(
-      Return a ``Locale`` instance for Chinese (China).
+      Return a :class:`!Locale` instance for Chinese (China).
       )doc");
 
   loc.def_static("get_root", &Locale::getRoot, R"doc(
@@ -593,20 +594,20 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       )doc");
 
   loc.def_static("get_simplified_chinese", &Locale::getSimplifiedChinese, R"doc(
-      Return a ``Locale`` instance for Chinese (China).
+      Return a :class:`!Locale` instance for Chinese (China).
       )doc");
 
   loc.def_static("get_taiwan", &Locale::getTaiwan, R"doc(
-      Return a ``Locale`` instance for Chinese (Taiwan).
+      Return a :class:`!Locale` instance for Chinese (Taiwan).
       )doc");
 
   loc.def_static("get_traditional_chinese", &Locale::getTraditionalChinese,
                  R"doc(
-      Return a ``Locale`` instance for Chinese (Taiwan).
+      Return a :class:`!Locale` instance for Chinese (Taiwan).
       )doc");
 
   loc.def_static("get_uk", &Locale::getUK, R"doc(
-      Return a ``Locale`` instance for English (United Kingdom).
+      Return a :class:`!Locale` instance for English (United Kingdom).
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 63)
@@ -652,7 +653,7 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 63)
 
   loc.def_static("get_us", &Locale::getUS, R"doc(
-      Return a ``Locale`` instance for English (United States).
+      Return a :class:`!Locale` instance for English (United States).
       )doc");
 
   loc.def("get_variant", &Locale::getVariant, R"doc(
@@ -701,8 +702,9 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
       the following CLDR technical report:
       https://www.unicode.org/reports/tr35/#likely-subtags.
 
-      If this ``Locale`` is already in the minimal form, is invalid, or there
-      is no data available to minimize it, the ``Locale`` will not be changed.
+      If this :class:`!Locale` is already in the minimal form, is invalid, or
+      there is no data available to minimize it, the :class:`!Locale` will not
+      be changed.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 63)
 
@@ -756,8 +758,8 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
 
       .. note::
 
-         To remove all keywords, create a new ``Locale`` using the result of
-         :meth:`.get_base_name`.
+         To remove all keywords, create a new :class:`!Locale` using the result
+         of :meth:`.get_base_name`.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 49)
 
@@ -789,8 +791,8 @@ void init_locid(py::module &m, py::class_<Locale, UObject> &loc) {
 
       .. note::
 
-         To remove all Unicode keywords, create a new ``Locale`` using the
-         result of :meth:`.get_base_name`.
+         To remove all Unicode keywords, create a new :class:`!Locale` using
+         the result of :meth:`.get_base_name`.
       )doc");
 
   loc.def(

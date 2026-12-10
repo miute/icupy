@@ -22,6 +22,8 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
       m2, "FormattedNumberRange", R"doc(
       Result of a number range formatting operation.
 
+      Instances of this class are immutable and thread-safe.
+
       .. seealso::
 
          :class:`LocalizedNumberRangeFormatter`
@@ -52,9 +54,12 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
            R"doc(
       :class:`NumberRangeFormatter` that has a locale associated with it.
 
+      Instances of this class are immutable and thread-safe.
+
       .. seealso::
 
          :class:`NumberRangeFormatter`
+         :class:`UnlocalizedNumberRangeFormatter`
       )doc");
 
   //
@@ -82,8 +87,11 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
 
       In order to format, a locale must be specified.
 
+      Instances of this class are immutable and thread-safe.
+
       .. seealso::
 
+         :class:`LocalizedNumberRangeFormatter`
          :class:`NumberRangeFormatter`
       )doc");
 
@@ -93,9 +101,19 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
   py::class_<NumberRangeFormatter> nrf(m2, "NumberRangeFormatter", R"doc(
       Formatter for localized number, currency, and unit ranges.
 
+      Like :class:`NumberFormatter`, :class:`!NumberRangeFormatter` instances
+      (i.e.,
+      :class:`LocalizedNumberRangeFormatter` and
+      :class:`UnlocalizedNumberRangeFormatter`) are immutable and thread-safe.
+
+      This API is based on the *fluent* design pattern popularized by libraries
+      such as Google's Guava.
+
       .. seealso::
 
+         :class:`LocalizedNumberRangeFormatter`
          :class:`NumberFormatter`
+         :class:`UnlocalizedNumberRangeFormatter`
 
       .. rubric:: Examples
 
@@ -120,8 +138,8 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
   // class icu::number::FormattedNumberRange
   //
   fnr.def(py::init<>(), R"doc(
-      Initialize a ``FormattedNumberRange`` instance as an empty
-      FormattedNumberRange.
+      Initialize a :class:`!FormattedNumberRange` instance as an empty
+      :class:`!FormattedNumberRange`.
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM < 64)
@@ -153,8 +171,12 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return result;
       },
       R"doc(
-      Return the formatted range as a pair of numeric strings
+      Return the formatted range as a tuple of numeric strings
       ``(first, second)``.
+
+      The syntax of the unformatted numbers is a "numeric string" as defined in
+      the `Decimal Arithmetic Specification
+      <http://speleotrove.com/decimal>`__.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 68)
 
@@ -193,13 +215,13 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
   // class icu::number::LocalizedNumberRangeFormatter
   //
   lnrf.def(py::init<>(), R"doc(
-      Initialize a ``LocalizedNumberRangeFormatter`` instance in a valid but
-      undefined state.
+      Initialize a :class:`!LocalizedNumberRangeFormatter` instance in a valid
+      but undefined state.
       )doc")
       .def(py::init<const LocalizedNumberRangeFormatter &>(), py::arg("other"),
            R"doc(
-      Initialize a ``LocalizedNumberRangeFormatter`` instance from a copy of
-      *other*.
+      Initialize a :class:`!LocalizedNumberRangeFormatter` instance from a copy
+      of *other*.
       )doc");
 
   lnrf.def(
@@ -214,8 +236,14 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return result;
       },
       py::arg("first"), py::arg("second"), R"doc(
-      Format the given Formattables to a string using the settings specified in
-      the :class:`NumberRangeFormatter` fluent setting chain.
+      Format the specified Formattables to a string using the settings
+      specified in the :class:`NumberRangeFormatter` fluent setting chain.
+
+      *first* is the first number in the range and is typically to the left in
+      LTR locales.
+
+      *second* is the second number in the range and is typically to the right
+      in LTR locales.
       )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 75)
@@ -225,7 +253,7 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.withoutLocale();
       },
       R"doc(
-      Disassociate the locale from this formatter.
+      Return a copy of the number range formatter with the locale removed.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 75)
 
@@ -233,8 +261,7 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
   // class icu::number::NumberRangeFormatter
   //
   nrf.def_static("with_", &NumberRangeFormatter::with, R"doc(
-      Create a new :class:`UnlocalizedNumberRangeFormatter` instance without
-      locale.
+      Create a new :class:`!NumberRangeFormatter` instance without locale.
       )doc");
 
   nrf.def_static(
@@ -243,8 +270,8 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return NumberRangeFormatter::withLocale(icupy::to_locale(locale));
       },
       py::arg("locale"), R"doc(
-      Create a new :class:`LocalizedNumberRangeFormatter` instance associated
-      with the specified *locale*.
+      Create a new :class:`!NumberRangeFormatter` instance with the specified
+      locale.
       )doc");
 
   //
@@ -295,7 +322,8 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
       [](const _LocalizedNumberRangeFormatterSettings &self,
          UNumberRangeCollapse collapse) { return self.collapse(collapse); },
       py::arg("collapse"), R"doc(
-      Set the aggressiveness of "collapsing" fields across the range separator.
+      Return a copy of the number range formatter that specified the
+      aggressiveness of "collapsing" fields across the range separator.
 
       Possible values:
 
@@ -315,9 +343,9 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.copyErrorTo(out_error_code);
       },
       py::arg("out_error_code"), R"doc(
-      Copy the internal :class:`UErrorCode` to *out_error_code*; return
-      ``True`` if :class:`UErrorCode` indicates a failure, ``False``
-      otherwise.
+      Copy the internal :class:`~icupy.icu.UErrorCode` to *out_error_code*;
+      return ``True`` if :class:`~icupy.icu.UErrorCode` indicates a failure,
+      ``False`` otherwise.
 
       If *out_error_code* already contains an error, its value will not be
       changed.
@@ -330,11 +358,12 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.identityFallback(identity_fallback);
       },
       py::arg("identity_fallback"), R"doc(
-      Set the behavior when the two sides of the range are the same.
+      Return a copy of the number range formatter that specified the behavior
+      when the two sides of the range are the same.
 
       This could happen if the same two numbers are passed to the
-      :meth:`LocalizedNumberRangeFormatter.format_formattable_range` function,
-      or if different numbers are passed to the function but they become the
+      :meth:`~LocalizedNumberRangeFormatter.format_formattable_range` method,
+      or if different numbers are passed to the method but they become the
       same after rounding rules are applied.
 
       Possible values:
@@ -355,14 +384,11 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterBoth(formatter);
       },
       py::arg("formatter"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the numbers in the
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the numbers in the
       range.
 
       The same formatter is applied to both sides of the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
       )doc");
 
   nrfs_lnrf.def(
@@ -372,12 +398,9 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterFirst(formatter_first);
       },
       py::arg("formatter_first"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the first number in
-      the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the first number in the
+      range.
       )doc");
 
   nrfs_lnrf.def(
@@ -387,12 +410,9 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterSecond(formatter_second);
       },
       py::arg("formatter_second"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the second number
-      in the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the second number in the
+      range.
       )doc");
 
   //
@@ -444,7 +464,8 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
       [](const _UnlocalizedNumberRangeFormatterSettings &self,
          UNumberRangeCollapse collapse) { return self.collapse(collapse); },
       py::arg("collapse"), R"doc(
-      Set the aggressiveness of "collapsing" fields across the range separator.
+      Return a copy of the number range formatter that specified the
+      aggressiveness of "collapsing" fields across the range separator.
 
       Possible values:
 
@@ -464,9 +485,9 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.copyErrorTo(out_error_code);
       },
       py::arg("out_error_code"), R"doc(
-      Copy the internal :class:`UErrorCode` to *out_error_code*; return
-      ``True`` if :class:`UErrorCode` indicates a failure, ``False``
-      otherwise.
+      Copy the internal :class:`~icupy.icu.UErrorCode` to *out_error_code*;
+      return ``True`` if :class:`~icupy.icu.UErrorCode` indicates a failure,
+      ``False`` otherwise.
 
       If *out_error_code* already contains an error, its value will not be
       changed.
@@ -479,11 +500,12 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.identityFallback(identity_fallback);
       },
       py::arg("identity_fallback"), R"doc(
-      Set the behavior when the two sides of the range are the same.
+      Return a copy of the number range formatter that specified the behavior
+      when the two sides of the range are the same.
 
       This could happen if the same two numbers are passed to the
-      :meth:`LocalizedNumberRangeFormatter.format_formattable_range` function,
-      or if different numbers are passed to the function but they become the
+      :meth:`~LocalizedNumberRangeFormatter.format_formattable_range` method,
+      or if different numbers are passed to the method but they become the
       same after rounding rules are applied.
 
       Possible values:
@@ -504,14 +526,11 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterBoth(formatter);
       },
       py::arg("formatter"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the numbers in the
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the numbers in the
       range.
 
       The same formatter is applied to both sides of the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
       )doc");
 
   nrfs_unrf.def(
@@ -521,12 +540,9 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterFirst(formatter_first);
       },
       py::arg("formatter_first"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the first number in
-      the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the first number in the
+      range.
       )doc");
 
   nrfs_unrf.def(
@@ -536,26 +552,23 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.numberFormatterSecond(formatter_second);
       },
       py::arg("formatter_second"), R"doc(
-      Set the :class:`NumberFormatter` instance to use for the second number
-      in the range.
-
-      The :class:`NumberFormatter` instances must not have a locale applied
-      yet; the locale specified on the :class:`NumberRangeFormatter` will be
-      used.
+      Return a copy of the number range formatter that specified the
+      :class:`NumberFormatter` instance to be used for the second number in the
+      range.
       )doc");
 
   //
   // class icu::number::UnlocalizedNumberRangeFormatter
   //
   unrf.def(py::init<>(), R"doc(
-      Initialize a ``UnlocalizedNumberRangeFormatter`` instance in a valid but
-      undefined state.
+      Initialize a :class:`!UnlocalizedNumberRangeFormatter` instance in a
+      valid but undefined state.
       )doc")
       .def(py::init<const UnlocalizedNumberRangeFormatter &>(),
            py::arg("other"),
            R"doc(
-      Initialize a ``UnlocalizedNumberRangeFormatter`` instance from a copy of
-      *other*.
+      Initialize a :class:`!UnlocalizedNumberRangeFormatter` instance from a
+      copy of *other*.
       )doc");
 
   unrf.def(
@@ -565,10 +578,11 @@ void init_numberrangeformatter(py::module &, py::module &m2) {
         return self.locale(icupy::to_locale(locale));
       },
       py::arg("locale"), R"doc(
-      Associate the given locale with the number range formatter.
+      Return a copy of the number range formatter associated with the specified
+      locale.
 
-      The locale is used for picking the appropriate symbols, formats, and
-      other data for number display.
+      A locale is used for picking the appropriate symbols, formats, and
+      other data for displaying numbers.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 63)
 }

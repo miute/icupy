@@ -22,7 +22,7 @@ void init_uversion(py::module &m) {
       R"doc(
       Get or set the build level version number.
 
-      The version number must be [0, 255].
+      The version number must be in [0, 255].
 
       This is equivalent to ``self[3]``.
       )doc");
@@ -33,7 +33,7 @@ void init_uversion(py::module &m) {
       R"doc(
       Get or set the major version number.
 
-      The version number must be [0, 255].
+      The version number must be in [0, 255].
 
       This is equivalent to ``self[0]``.
       )doc");
@@ -44,7 +44,7 @@ void init_uversion(py::module &m) {
       R"doc(
       Get or set the minor version number.
 
-      The version number must be [0, 255].
+      The version number must be in [0, 255].
 
       This is equivalent to ``self[1]``.
       )doc");
@@ -55,7 +55,7 @@ void init_uversion(py::module &m) {
       R"doc(
       Get or set the patchlevel version number.
 
-      The version number must be [0, 255].
+      The version number must be in [0, 255].
 
       This is equivalent to ``self[2]``.
       )doc");
@@ -63,10 +63,18 @@ void init_uversion(py::module &m) {
   vi.def(py::init<uint8_t, uint8_t, uint8_t, uint8_t>(), py::arg("major") = 0,
          py::arg("minor") = 0, py::arg("patchlevel") = 0,
          py::arg("buildlevel") = 0, R"doc(
-      Initialize a ``UVersionInfo`` instance with the specified version
+      Initialize a :class:`!UVersionInfo` instance with the specified version
       numbers.
 
-      Each number must be [0, 255].
+      *major* is the major version number.
+
+      *minor* is the minor version number.
+
+      *patchlevel* is the patchlevel version number.
+
+      *buildlevel* is the build level version number.
+
+      Each version number must be in [0, 255].
       )doc");
 
   vi.def(
@@ -189,7 +197,7 @@ void init_uversion(py::module &m) {
                self.data[3];
       },
       R"doc(
-      Return a numerical representation of this version information.
+      Return a numerical representation of the version information.
 
       Numerical representation is:
 
@@ -235,7 +243,11 @@ void init_uversion(py::module &m) {
       "__len__",
       [](const icupy::VersionInfo &self) { return U_MAX_VERSION_LENGTH; },
       R"doc(
-      Always return :attr:`U_MAX_VERSION_LENGTH`.
+      Return the number of fields in the version information.
+
+      .. seealso::
+
+         :attr:`U_MAX_VERSION_LENGTH`
       )doc");
 
   vi.def(
@@ -292,7 +304,7 @@ void init_uversion(py::module &m) {
 
       *index* is the index of the version information to be replaced.
 
-      *value* is the new version number. It must be [0, 255].
+      *value* is the new version number. It must be in [0, 255].
 
       .. seealso::
 
@@ -315,7 +327,7 @@ void init_uversion(py::module &m) {
         return ss.str();
       },
       R"doc(
-      Return a string representation of this version information.
+      Return a string representation of the version information.
 
       .. seealso::
 
@@ -356,7 +368,8 @@ void init_uversion(py::module &m) {
       result.
 
       *version_string* is a dot-separated decimal string with up to four
-      non-negative numeric fields, where the value of each field is [0, 255].
+      non-negative numeric fields, where the value of each field is in
+      [0, 255].
 
       .. seealso::
 
@@ -380,10 +393,10 @@ void init_uversion(py::module &m) {
          return std::string(buf);
        },
        py::arg("version_array"), R"doc(
-      Convert a sequence of four numbers into a dot-separated decimal
-      string and return the result.
+      Convert a sequence of four numbers into a dot-separated decimal string
+      and return the result.
 
-      Each number must be [0, 255].
+      Each number must be in [0, 255].
 
       .. seealso::
 

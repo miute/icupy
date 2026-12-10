@@ -169,7 +169,7 @@ void init_translit(py::module &m) {
                adopted_filter ? (*adopted_filter)->clone() : nullptr);
          }),
          py::arg("id"), py::arg("adopted_filter") = std::nullopt, R"doc(
-      Initialize a ``Transliterator`` instance with the specified ID and
+      Initialize a :class:`!Transliterator` instance with the specified ID and
       filter.
 
       *id* is the ID of the transliterator to be created.
@@ -183,7 +183,7 @@ void init_translit(py::module &m) {
       .. note::
 
          An instance of :class:`UnicodeFilter` will be copied: changes made to
-         the filter object after passing it to ``Transliterator`` will not be
+         the filter object after passing it to the transliterator will not be
          reflected.
 
       .. seealso::
@@ -194,7 +194,7 @@ void init_translit(py::module &m) {
              return std::make_unique<PyTransliterator>(other);
            }),
            py::arg("other"), R"doc(
-      Initialize a ``Transliterator`` instance from a copy of *other*.
+      Initialize a :class:`!Transliterator` instance from a copy of *other*.
       )doc");
 
   tl.def("__copy__", &Transliterator::clone,
@@ -233,7 +233,7 @@ void init_translit(py::module &m) {
       .. note::
 
          An instance of :class:`UnicodeFilter` will be copied: changes made to
-         the filter object after passing it to ``Transliterator`` will not be
+         the filter object after passing it to the transliterator will not be
          reflected.
 
       .. seealso::
@@ -839,7 +839,7 @@ void init_translit(py::module &m) {
 
       .. version-deprecated:: 0.24
 
-         Do not use this method. It may be removed in a future release.
+         Do not use. It may be removed in a future release.
       )doc");
 
   tl.def(
@@ -1015,6 +1015,6 @@ void init_translit(py::module &m) {
 
       .. version-deprecated:: 0.24
 
-         Do not use this method. It may be removed in a future release.
+         Do not use. It may be removed in a future release.
       )doc");
 }

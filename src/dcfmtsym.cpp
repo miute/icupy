@@ -75,7 +75,7 @@ Constants for specifying a number format symbol.
              Infinity symbol.
              )doc")
       .value("NAN_SYMBOL", DecimalFormatSymbols::kNaNSymbol, R"doc(
-             Nan symbol.
+             NaN symbol.
              )doc")
       .value("SIGNIFICANT_DIGIT_SYMBOL",
              DecimalFormatSymbols::kSignificantDigitSymbol, R"doc(
@@ -142,7 +142,10 @@ Constants for specifying a number format symbol.
            }
            return result;
          }),
-         py::arg("locale"))
+         py::arg("locale"), R"doc(
+      Initialize a :class:`!DecimalFormatSymbols` instance for the specified
+      locale.
+      )doc")
       .def(
           // [2] DecimalFormatSymbols::DecimalFormatSymbols
           py::init([](const icupy::LocaleVariant &locale,
@@ -155,7 +158,16 @@ Constants for specifying a number format symbol.
             }
             return result;
           }),
-          py::arg("locale"), py::arg("ns"))
+          py::arg("locale"), py::arg("ns"), R"doc(
+      Initialize a :class:`!DecimalFormatSymbols` instance for the specified
+      locale and numbering system.
+
+      *locale* is the locale used to retrieve the symbols.
+
+      *ns* is the numbering system to be used.
+      :class:`NumberingSystem` will be used even if *locale* contains its own
+      "numbers=xxxx" keyword.
+      )doc")
       .def(
           // [3] DecimalFormatSymbols::DecimalFormatSymbols
           py::init([]() {
@@ -165,38 +177,62 @@ Constants for specifying a number format symbol.
               throw icupy::ICUError(error_code);
             }
             return result;
-          }))
+          }),
+          R"doc(
+      Initialize a :class:`!DecimalFormatSymbols` instance with the default
+      locale.
+      )doc")
       .def(
           // [4] DecimalFormatSymbols::DecimalFormatSymbols
-          py::init<const DecimalFormatSymbols &>(), py::arg("other"));
+          py::init<const DecimalFormatSymbols &>(), py::arg("other"), R"doc(
+      Initialize a :class:`!DecimalFormatSymbols` instance from a copy of
+      *other*.
+      )doc");
 
   dfs.def(
       "__eq__",
       [](const DecimalFormatSymbols &self, const DecimalFormatSymbols &other) {
         return self == other;
       },
-      py::is_operator(), py::arg("other"));
+      py::is_operator(), py::arg("other"), R"doc(
+      Return *self* == *other*.
+      )doc");
 
   dfs.def(
       "__ne__",
       [](const DecimalFormatSymbols &self, const DecimalFormatSymbols &other) {
         return self != other;
       },
-      py::is_operator(), py::arg("other"));
+      py::is_operator(), py::arg("other"), R"doc(
+      Return *self* != *other*.
+      )doc");
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 52)
-  dfs.def_static("create_with_last_resort_data", []() {
-    ErrorCode error_code;
-    auto result = DecimalFormatSymbols::createWithLastResortData(error_code);
-    if (error_code.isFailure()) {
-      throw icupy::ICUError(error_code);
-    }
-    return result;
-  });
+  dfs.def_static(
+      "create_with_last_resort_data",
+      []() {
+        ErrorCode error_code;
+        auto result =
+            DecimalFormatSymbols::createWithLastResortData(error_code);
+        if (error_code.isFailure()) {
+          throw icupy::ICUError(error_code);
+        }
+        return result;
+      },
+      R"doc(
+      Create a :class:`!DecimalFormatSymbols` instance with last-resort data.
+
+      The last-resort symbols are similar to the root data symbols, except that
+      the group separators are empty, the NaN symbols are U+FFFD rather than
+      "NaN", and the :class:`UCurrencySpacing` patterns are empty.
+      )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 52)
 
   dfs.def("get_locale",
-          py::overload_cast<>(&DecimalFormatSymbols::getLocale, py::const_))
+          py::overload_cast<>(&DecimalFormatSymbols::getLocale, py::const_),
+          R"doc(
+      Return the locale when this object was created.
+      )doc")
       .def(
           "get_locale",
           [](const DecimalFormatSymbols &self, ULocDataLocaleType type) {
@@ -207,7 +243,9 @@ Constants for specifying a number format symbol.
             }
             return result;
           },
-          py::arg("type"));
+          py::arg("type"), R"doc(
+      Return the locale of this object.
+      )doc");
 
   dfs.def(
       "get_pattern_for_currency_spacing",
@@ -221,9 +259,21 @@ Constants for specifying a number format symbol.
         }
         return result;
       },
-      py::arg("type"), py::arg("before_currency"));
+      py::arg("type"), py::arg("before_currency"), R"doc(
+      Return the pattern string for "CurrencySpacing" that can be applied to a
+      currency format.
 
-  dfs.def("get_symbol", &DecimalFormatSymbols::getSymbol, py::arg("symbol"));
+      *type* is the selector for the currency spacing to be retrieved.
+
+      *before_currency* can be set to ``True`` to retrieve the pattern before
+      the currency symbol, or ``False`` to retrieve the pattern after the
+      currency symbol.
+      )doc");
+
+  dfs.def("get_symbol", &DecimalFormatSymbols::getSymbol, py::arg("symbol"),
+          R"doc(
+      Return the format symbol.
+      )doc");
 
   dfs.def(
       "set_pattern_for_currency_spacing",
@@ -232,7 +282,18 @@ Constants for specifying a number format symbol.
         self.setPatternForCurrencySpacing(type, before_currency,
                                           icupy::to_unistr(pattern));
       },
-      py::arg("type"), py::arg("before_currency"), py::arg("pattern"));
+      py::arg("type"), py::arg("before_currency"), py::arg("pattern"), R"doc(
+      Set the pattern string for "CurrencySpacing" that can be applied to a
+      currency format.
+
+      *type* is the selector for the currency spacing to be set.
+
+      *before_currency* can be set to ``True`` to set the pattern before
+      the currency symbol, or ``False`` to set the pattern after the
+      currency symbol.
+
+      *pattern* is the pattern string to be set.
+      )doc");
 
   dfs.def(
       "set_symbol",
@@ -241,5 +302,16 @@ Constants for specifying a number format symbol.
          const icupy::UnicodeStringVariant &value, bool propagate_digits) {
         self.setSymbol(symbol, icupy::to_unistr(value), propagate_digits);
       },
-      py::arg("symbol"), py::arg("value"), py::arg("propagate_digits") = true);
+      py::arg("symbol"), py::arg("value"), py::arg("propagate_digits") = true,
+      R"doc(
+      Set the format symbols.
+
+      *symbol* is the selector for the format symbol to be set.
+
+      *value* is the format symbol to be set.
+
+      *propagate_digits* can be set to ``True`` to automatically set the
+      corresponding 1-9 digits when *symbol* is :attr:`ZERO_DIGIT_SYMBOL`, or
+      ``False`` to not automatically set the corresponding 1-9 digits.
+      )doc");
 }

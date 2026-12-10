@@ -269,11 +269,11 @@ PYBIND11_MODULE(MODULE_NAME, m) {
   //
   py::class_<Formattable, UObject> fmt(m, "Formattable", R"doc(
       Thin wrapper class which interconverts between the primitive numeric
-      types (float, int, etc.) as well as ``UDate`` and
+      types (``double``, ``long``, etc.) as well as ``UDate`` and
       :class:`UnicodeString`.
 
-      Formattable objects can be passed to the Format class or its subclasses
-      for formatting.
+      :class:`!Formattable` objects can be passed to the :class:`Format` class
+      or its subclasses for formatting.
       )doc");
 
   //

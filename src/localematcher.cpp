@@ -32,8 +32,8 @@ treated equally or earlier ones are preferred.
              locale has to have a better match with some supported locale due
              to more than merely having the same region subtag.
 
-             For example: ``Supported={en, sv} desired=[en-GB, sv]`` yields
-             ``Result(en-GB, en)`` because with the demotion of sv its perfect
+             For example: "Supported={en, sv} desired=[en-GB, sv]" yields
+             "Result(en-GB, en)" because with the demotion of sv its perfect
              match is no better than the region distance between the earlier
              desired locale en-GB and en=en-US.
 
@@ -76,7 +76,7 @@ original UI language, we want to use it, but not if it is merely a fallback.
              )doc")
       .value("ULOCMATCH_DIRECTION_ONLY_TWO_WAY",
              ULOCMATCH_DIRECTION_ONLY_TWO_WAY, R"doc(
-             Locale matching limited to two-way matches including e.g.
+             Locale matching limited to two-way matches including e.g.,
              Danish↔Norwegian but ignoring one-way matches.
              )doc")
       .export_values()
@@ -132,7 +132,7 @@ script subtag is most important.
   // class icu::LocaleMatcher::Builder
   //
   py::class_<Builder, UMemory> lmb(lm, "Builder", R"doc(
-      :class:`LocaleMatcher` builder.
+      Builder for :class:`LocaleMatcher`.
 
       .. seealso::
 
@@ -209,8 +209,8 @@ script subtag is most important.
       matching locale from these locales and this matcher's supported locales.
 
       *desired_locale_list* is an Accept-Language string, such as
-      "af, en, fr;q=0.9". For more information, see
-      `RFC 2616 Section 14.4 <https://tools.ietf.org/html/rfc2616#section-14.4>`__.
+      "af, en, fr;q=0.9".
+      For more information, see :rfc:`2616#section-14.4`.
 
       .. rubric:: Example
 
@@ -305,7 +305,7 @@ script subtag is most important.
   // class icu::LocaleMatcher::Builder
   //
   lmb.def(py::init<>(), R"doc(
-      Initialize a ``LocaleMatcher.Builder`` instance.
+      Initialize a :class:`!LocaleMatcher.Builder` instance.
       )doc");
 
   lmb.def(
@@ -314,9 +314,7 @@ script subtag is most important.
         return self.addSupportedLocale(icupy::to_locale(locale));
       },
       py::arg("locale"), R"doc(
-      Add the supported locale to this builder and return the builder itself.
-
-      *locale* is the supported locale.
+      Add the supported locale to the builder and return the builder itself.
       )doc");
 
   lmb.def(
@@ -330,7 +328,7 @@ script subtag is most important.
         return result;
       },
       R"doc(
-      Create a new :class:`LocaleMatcher` instance with the current builder
+      Create a :class:`LocaleMatcher` instance with the current builder
       settings.
       )doc");
 
@@ -360,7 +358,7 @@ script subtag is most important.
         return self.setDefaultLocale(default_locale ? &locale : nullptr);
       },
       py::arg("default_locale"), R"doc(
-      Set the default locale for this builder and return the builder itself.
+      Set the default locale to the builder and return the builder itself.
 
       If *default_locale* is ``None``, the first supported locale is used as
       the default locale.
@@ -368,7 +366,7 @@ script subtag is most important.
 
   lmb.def("set_demotion_per_desired_locale",
           &Builder::setDemotionPerDesiredLocale, py::arg("demotion"), R"doc(
-      Set the demotion for each desired locale for this builder and return the
+      Set the demotion for each desired locale to the builder and return the
       builder itself.
 
       The default is REGION.
@@ -376,7 +374,7 @@ script subtag is most important.
 
 #if (U_ICU_VERSION_MAJOR_NUM >= 67)
   lmb.def("set_direction", &Builder::setDirection, py::arg("direction"), R"doc(
-      Set the matching direction for this builder and return the builder
+      Set the matching direction to the builder and return the builder
       itself.
 
       The default is WITH_ONE_WAY.
@@ -385,7 +383,7 @@ script subtag is most important.
 
   lmb.def("set_favor_subtag", &Builder::setFavorSubtag, py::arg("subtag"),
           R"doc(
-      Set the favor subtag for this builder and return the builder itself.
+      Set the favor subtag to the builder and return the builder itself.
 
       The default is LANGUAGE.
       )doc");
@@ -399,7 +397,7 @@ script subtag is most important.
                                    icupy::to_locale(supported));
       },
       py::arg("desired"), py::arg("supported"), R"doc(
-      Set the maximum acceptable matching distance for this builder and return
+      Set the maximum acceptable matching distance to the builder and return
       the builder itself.
 
       *desired* is the desired locale for which to be matched.
@@ -420,7 +418,7 @@ script subtag is most important.
       )doc");
 
   lmb.def("set_no_default_locale", &Builder::setNoDefaultLocale, R"doc(
-      Set the no default locale flag for this builder and return the builder
+      Set the no default locale flag to the builder and return the builder
       itself.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 68)
@@ -434,7 +432,7 @@ script subtag is most important.
         return self.setSupportedLocales(iter);
       },
       py::arg("locales"), R"doc(
-      Set the supported locales for this builder and return the builder itself.
+      Set the supported locales to the builder and return the builder itself.
 
       All previously set or added supported locales will be removed.
       )doc");
@@ -445,12 +443,12 @@ script subtag is most important.
         return self.setSupportedLocalesFromListString(locales);
       },
       py::arg("locales"), R"doc(
-      Parse the Accept-Language string, set the result as the supported locales
-      for this builder, and return the builder itself.
+      Parse the Accept-Language string and set the result as the supported
+      locales to the builder; return the builder itself.
 
       *locales* is an Accept-Language string such as "af, en, fr;q=0.9",
-      but does not allow "*". For more information, see
-      `RFC 2616 Section 14.4 <https://tools.ietf.org/html/rfc2616#section-14.4>`__.
+      but does not allow "*".
+      For more information, see :rfc:`2616#section-14.4`.
 
       All previously set or added supported locales will be removed.
 

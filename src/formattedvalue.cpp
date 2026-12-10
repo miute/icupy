@@ -18,7 +18,7 @@ void init_formattedvalue(py::module &m) {
       )doc");
 
   cfp.def(py::init<>(), R"doc(
-      Initialize a ``ConstrainedFieldPosition`` instance.
+      Initialize a :class:`!ConstrainedFieldPosition` instance.
       )doc");
 
   cfp.def(
@@ -43,7 +43,7 @@ void init_formattedvalue(py::module &m) {
 
       *category* is the field category to modify when iterating.
 
-      When this instance of ``ConstrainedFieldPosition`` is passed to
+      When this instance of :class:`!ConstrainedFieldPosition` is passed to
       :meth:`FormattedValue.next_position`, positions are skipped unless they
       have the specified category.
 
@@ -80,7 +80,7 @@ void init_formattedvalue(py::module &m) {
 
       *field* is the field to modify when iterating.
 
-      When this instance of ``ConstrainedFieldPosition`` is passed to
+      When this instance of :class:`!ConstrainedFieldPosition` is passed to
       :meth:`FormattedValue.next_position`, positions are skipped unless they
       have the specified category and field.
 
@@ -247,8 +247,8 @@ void init_formattedvalue(py::module &m) {
         return result;
       },
       py::arg("appendable"), R"doc(
-      Append the formatted string to :class:`Appendable` specified by
-      *appendable*.
+      Append the formatted string to the :class:`Appendable` specified by
+      *appendable*, and return *appendable* itself.
       )doc");
 
   fv.def(
@@ -262,9 +262,9 @@ void init_formattedvalue(py::module &m) {
         return result;
       },
       py::arg("cfpos"), R"doc(
-      Iterate through the field positions within ``FormattedValue``;
-      return ``True`` if a new occurrence of that field is found, ``False``
-      otherwise or if an error occurs.
+      Iterate over the field positions in :class:`!FormattedValue`; return
+      ``True`` if a new occurrence of that field was found, ``False`` if not
+      found or an error occurred.
 
       *cfpos* is used to represent the iteration state, and can be used to set
       constraints that limit the iteration to specific category or field.

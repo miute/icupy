@@ -34,14 +34,14 @@ void init_ulistformatter(py::module &m) {
 Type of meaning expressed by the list.
       )doc")
       .value("ULISTFMT_TYPE_AND", ULISTFMT_TYPE_AND, R"doc(
-             Conjunction formatting, e.g. "Alice, Bob, Charlie, and Delta".
+             Conjunction formatting, e.g., "Alice, Bob, Charlie, and Delta".
              )doc")
       .value("ULISTFMT_TYPE_OR", ULISTFMT_TYPE_OR, R"doc(
-             Disjunction (or alternative, or simply one of) formatting, e.g.
+             Disjunction (or alternative, or simply one of) formatting, e.g.,
              "Alice, Bob, Charlie, or Delta".
              )doc")
       .value("ULISTFMT_TYPE_UNITS", ULISTFMT_TYPE_UNITS, R"doc(
-             Formatting of a list of values with units, e.g.
+             Formatting of a list of values with units, e.g.,
              "5 pounds, 12 ounces".
              )doc")
       .export_values()

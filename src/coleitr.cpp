@@ -28,7 +28,7 @@ void init_coleitr(py::module &m) {
         return CollationElementIterator::NULLORDER;
       },
       R"doc(
-      ``NULLORDER`` indicates that the iteration over the source string
+      :attr:`!NULLORDER` indicates that the iteration over the source string
       has been finished.
 
       .. seealso::
@@ -41,7 +41,8 @@ void init_coleitr(py::module &m) {
   // class icu::CollationElementIterator
   //
   cei.def(py::init<CollationElementIterator &>(), py::arg("other"), R"doc(
-      Initialize a ``CollationElementIterator`` instance from a copy of *other*.
+      Initialize a :class:`!CollationElementIterator` instance from a copy of
+      *other*.
       )doc");
 
   cei.def(

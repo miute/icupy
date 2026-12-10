@@ -13,7 +13,7 @@ void init_edits(py::module &m) {
   // class icu::Edits
   //
   py::class_<Edits, UMemory> ed(m, "Edits", R"doc(
-      ``Edit`` records the edit history of a string, but does not record
+      :class:`!Edit` records the edit history of a string, but does not record
       replacement text.
 
       It supports replacements, insertions, and deletions in linear order.
@@ -31,11 +31,11 @@ void init_edits(py::module &m) {
   // class icu::Edits
   //
   ed.def(py::init<>(), R"doc(
-      Initialize a ``Edits`` instance.
+      Initialize a :class:`!Edits` instance.
       )doc");
 #if (U_ICU_VERSION_MAJOR_NUM >= 60)
   ed.def(py::init<const Edits &>(), py::arg("other"), R"doc(
-      Initialize a ``Edits`` instance from a copy of *other*.
+      Initialize a :class:`!Edits` instance from a copy of *other*.
       )doc");
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 60)
 
@@ -132,8 +132,8 @@ void init_edits(py::module &m) {
         return result;
       },
       py::arg("ab"), py::arg("bc"), R"doc(
-      Merge the two input ``Edits`` specified by *ab* and *bc*, append the
-      result to this ``Edits``, and return ``Edits`` itself.
+      Merge the two input :class:`!Edits` specified by *ab* and *bc*, append
+      the result to this :class:`!Edits`, and return :class:`!Edits` itself.
 
       *ab* represents which substring of the input string a corresponds to
       which substring of the intermediate string b.
@@ -156,7 +156,7 @@ void init_edits(py::module &m) {
   //
   // Omit "icu::Edits::Iterator::Iterator()".
   it.def(py::init<const Iterator &>(), py::arg("other"), R"doc(
-      Initialize an ``Iterator`` instance from a copy of *other*.
+      Initialize an :class:`!Iterator` instance from a copy of *other*.
       )doc");
 
   it.def("destination_index", &Iterator::destinationIndex, R"doc(

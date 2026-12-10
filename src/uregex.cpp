@@ -133,7 +133,7 @@ Constants for Regular Expression Match Modes.
       )doc");
 
   rfcb.def(py::init<>(), R"doc(
-      Initialize a ``URegexFindProgressCallback`` instance without a
+      Initialize a :class:`!URegexFindProgressCallback` instance without a
       callback function.
       )doc")
       .def(py::init([](const icupy::FindProgressCallbackFunction &action,
@@ -142,7 +142,7 @@ Constants for Regular Expression Match Modes.
                  action, context.value_or(nullptr));
            }),
            py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``URegexFindProgressCallback`` instance with the
+      Initialize a :class:`!URegexFindProgressCallback` instance with the
       specified callback function and the user context.
 
       .. important::
@@ -156,7 +156,7 @@ Constants for Regular Expression Match Modes.
         return !self.empty();
       },
       R"doc(
-      Return ``True`` if the ``URegexFindProgressCallback`` has a callback
+      Return ``True`` if the :class:`!URegexFindProgressCallback` has a callback
       function.
       )doc");
 
@@ -189,7 +189,7 @@ Constants for Regular Expression Match Modes.
       )doc");
 
   rmcb.def(py::init<>(), R"doc(
-      Initialize a ``URegexMatchCallback`` instance without a callback
+      Initialize a :class:`!URegexMatchCallback` instance without a callback
       function.
       )doc")
       .def(py::init([](const icupy::MatchCallbackFunction &action,
@@ -198,7 +198,7 @@ Constants for Regular Expression Match Modes.
                  action, context.value_or(nullptr));
            }),
            py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``URegexMatchCallback`` instance with the specified
+      Initialize a :class:`!URegexMatchCallback` instance with the specified
       callback function and the user context.
 
       .. important::
@@ -210,7 +210,7 @@ Constants for Regular Expression Match Modes.
       "__bool__",
       [](const icupy::URegexMatchCallbackPtr &self) { return !self.empty(); },
       R"doc(
-      Return ``True`` if the ``URegexMatchCallback`` has a callback function.
+      Return ``True`` if the :class:`!URegexMatchCallback` has a callback function.
       )doc");
 
   rmcb.def(

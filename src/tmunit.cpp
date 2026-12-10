@@ -33,16 +33,33 @@ Constants for all the time units we supported.
   //
   // class icu::TimeUnit
   //
-  tu.def(py::init<const TimeUnit &>(), py::arg("other"));
+  tu.def(py::init<const TimeUnit &>(), py::arg("other"), R"doc(
+      Initialize a :class:`!TimeUnit` instance from a copy of *other*.
+      )doc");
 
-  tu.def("__copy__", &TimeUnit::clone);
+  tu.def("__copy__", &TimeUnit::clone, R"doc(
+      Return a copy of this object.
+
+      This is equivalent to calling :meth:`.clone`.
+      )doc");
 
   tu.def(
       "__deepcopy__",
       [](const TimeUnit &self, py::dict & /* memo */) { return self.clone(); },
-      py::arg("memo"));
+      py::arg("memo"), R"doc(
+      Return a copy of this object.
 
-  tu.def("clone", &TimeUnit::clone);
+      This is equivalent to calling :meth:`.clone`.
+      )doc");
+
+  tu.def("clone", &TimeUnit::clone, R"doc(
+      Return a copy of this object.
+
+      .. seealso::
+
+         :meth:`.__copy__`
+         :meth:`.__deepcopy__`
+      )doc");
 
   tu.def_static(
       "create_instance",
@@ -54,7 +71,11 @@ Constants for all the time units we supported.
         }
         return result;
       },
-      py::arg("time_unit_field"));
+      py::arg("time_unit_field"), R"doc(
+      Create a :class:`!TimeUnit` instance with the specified time unit.
+      )doc");
 
-  tu.def("get_time_unit_field", &TimeUnit::getTimeUnitField);
+  tu.def("get_time_unit_field", &TimeUnit::getTimeUnitField, R"doc(
+      Return the time unit.
+      )doc");
 }

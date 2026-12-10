@@ -56,7 +56,7 @@ void init_timezone(py::module &m) {
   // class icu::VTimeZone
   //
   py::class_<VTimeZone, BasicTimeZone> vtz(m, "VTimeZone", R"doc(
-      Implementation of the standard iCalendar specification RFC2445
+      Implementation of the standard iCalendar specification :rfc:`2445`
       (VTIMEZONE).
       )doc");
 
