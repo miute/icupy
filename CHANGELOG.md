@@ -1,5 +1,12 @@
 # Changelog
 
+<!-- 2026-12-10/ -->
+## Unreleased
+
+### Removed
+
+- **Breaking:** drop support for ICU older than 74 ([#276])
+
 <!-- 2026-05-31/2026-10-24 -->
 ## [0.25.0] - 2026-10-24
 
@@ -448,3 +455,4 @@ Initial release.
 [#269]: https://github.com/miute/icupy/pull/269
 [#270]: https://github.com/miute/icupy/pull/270
 [#271]: https://github.com/miute/icupy/pull/271
+[#276]: https://github.com/miute/icupy/pull/276
