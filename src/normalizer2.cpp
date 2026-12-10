@@ -99,11 +99,11 @@ void init_normalizer2(py::module &m) {
       },
       py::return_value_policy::reference, py::arg("package_name"),
       py::arg("name"), py::arg("mode"), R"doc(
-      Return a ``Normalizer2`` instance which uses the specified data file and
-      composes or decomposes text according to the specified mode.
+      Return a :class:`!Normalizer2` instance which uses the specified data
+      file and composes or decomposes text according to the specified mode.
 
       *package_name* is the name of the application data package.
-      If *package_name* is ``None``, the ICU built-in data is used.
+      If *package_name* is ``None``, the ICU built-in data will be used.
 
       *name* is one of the following: "nfc", "nfkc", "nfkc_cf", "nfkc_scf", or
       the name of a custom data file.
@@ -133,7 +133,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for Unicode NFC normalization.
+      Return a :class:`!Normalizer2` instance for Unicode NFC normalization.
 
       This is equivalent to calling
       ``get_instance(None, "nfc", UNORM2_COMPOSE)``.
@@ -150,7 +150,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for Unicode NFD normalization.
+      Return a :class:`!Normalizer2` instance for Unicode NFD normalization.
 
       This is equivalent to calling
       ``get_instance(None, "nfc", UNORM2_DECOMPOSE)``.
@@ -167,7 +167,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for Unicode toNFKC_Casefold()
+      Return a :class:`!Normalizer2` instance for Unicode toNFKC_Casefold()
       normalization which is equivalent to applying the NFKC_Casefold mappings
       and then NFC.
 
@@ -188,7 +188,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for Unicode NFKC normalization.
+      Return a :class:`!Normalizer2` instance for Unicode NFKC normalization.
 
       This is equivalent to calling
       ``get_instance(None, "nfkc", UNORM2_COMPOSE)``.
@@ -206,7 +206,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for a variant of Unicode
+      Return a :class:`!Normalizer2` instance for a variant of Unicode
       toNFKC_Casefold() normalization which is equivalent to applying the
       NFKC_Simple_Casefold mappings and then NFC.
 
@@ -228,7 +228,7 @@ void init_normalizer2(py::module &m) {
         return result;
       },
       py::return_value_policy::reference, R"doc(
-      Return a ``Normalizer2`` instance for Unicode NFKD normalization.
+      Return a :class:`!Normalizer2` instance for Unicode NFKD normalization.
 
       This is equivalent to calling
       ``get_instance(None, "nfkc", UNORM2_DECOMPOSE)``.
@@ -460,7 +460,7 @@ void init_normalizer2(py::module &m) {
 
   fn2.def(py::init<const Normalizer2 &, const UnicodeSet &>(), py::arg("n2"),
           py::arg("filter_set"), R"doc(
-      Initialize a ``FilteredNormalizer2`` instance using
+      Initialize a :class:`!FilteredNormalizer2` instance using
       a :class:`Normalizer2` instance and a filter set.
 
       *n2* is a :class:`Normalizer2` instance to be wrapped.

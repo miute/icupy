@@ -120,7 +120,7 @@ void init_utext(py::module &m) {
 
     .. version-deprecated:: 0.25
 
-       Abstract Unicode Text API (UText) is no longer supported. Do not use.
+       Do not use. Abstract Unicode Text API (UText) is no longer supported.
 
     .. seealso::
 
@@ -143,7 +143,7 @@ void init_utext(py::module &m) {
       py::is_operator(), py::arg("other"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utp.def(
@@ -154,7 +154,7 @@ void init_utext(py::module &m) {
       py::is_operator(), py::arg("other"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utp.def("__repr__", [](const icupy::UTextPtr &self) {
@@ -191,31 +191,31 @@ void init_utext(py::module &m) {
 
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def(py::init<>(), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def(py::init<std::list<std::reference_wrapper<UnicodeString>>>(),
            py::keep_alive<1, 2>(), py::arg("iterable"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("__del__", &icupy::UTextVector::clear, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("__delitem__", &icupy::UTextVector::remove, py::arg("index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def(
           "__delitem__",
@@ -233,7 +233,7 @@ void init_utext(py::module &m) {
           py::arg("index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def(
@@ -253,7 +253,7 @@ void init_utext(py::module &m) {
       py::return_value_policy::reference_internal, py::arg("index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def(
@@ -267,7 +267,7 @@ void init_utext(py::module &m) {
       py::keep_alive<1, 2>(), py::arg("iterable"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def(
@@ -278,7 +278,7 @@ void init_utext(py::module &m) {
       py::keep_alive<0, 1>(), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def(
@@ -289,13 +289,13 @@ void init_utext(py::module &m) {
 
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("__len__", &icupy::UTextVector::size, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("append",
@@ -303,27 +303,27 @@ void init_utext(py::module &m) {
           py::keep_alive<1, 2>(), py::arg("src"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("clear", &icupy::UTextVector::clear, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("extend", &icupy::UTextVector::extend, py::keep_alive<1, 2>(),
           py::arg("iterable"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   utv.def("insert", &icupy::UTextVector::insert, py::keep_alive<1, 3>(),
           py::arg("index"), py::arg("src"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   //
@@ -337,7 +337,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("native_index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -356,7 +356,7 @@ void init_utext(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -371,7 +371,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -389,7 +389,7 @@ void init_utext(py::module &m) {
       py::arg("dest_index"), py::arg("move"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -398,7 +398,7 @@ void init_utext(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -409,7 +409,7 @@ void init_utext(py::module &m) {
       py::arg("a"), py::arg("b"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -430,7 +430,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("native_start"), py::arg("native_limit"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -438,7 +438,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -447,7 +447,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -456,7 +456,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -465,7 +465,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -474,7 +474,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -483,7 +483,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -494,7 +494,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("delta"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -503,7 +503,7 @@ void init_utext(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -511,7 +511,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -522,7 +522,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("native_index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -539,7 +539,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("ci").none(false), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -556,7 +556,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("s").none(false), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -572,7 +572,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("rep").none(false), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -597,7 +597,7 @@ void init_utext(py::module &m) {
       py::arg("length") = -1, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -613,7 +613,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("s").none(false), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -638,7 +638,7 @@ void init_utext(py::module &m) {
       py::arg("length") = -1, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -647,7 +647,7 @@ void init_utext(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -658,7 +658,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("native_index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -678,7 +678,7 @@ void init_utext(py::module &m) {
       py::arg("replacement_text"), py::arg("replacement_length"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   m.def(
@@ -689,7 +689,7 @@ void init_utext(py::module &m) {
       py::arg("ut"), py::arg("native_index"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   // FIXME: Add support for UText text provider.

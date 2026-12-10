@@ -13,12 +13,12 @@ void init_sortkey(py::module &m) {
   py::class_<CollationKey, UObject> ck(m, "CollationKey", R"doc(
       Optimize the comparison operations of the :class:`Collator` class.
 
-      Use the ``CollationKey`` objects instead of :class:`Collator` to compare
-      strings multiple times. A ``CollationKey`` preprocesses the comparison
-      information from the :class:`Collator` object to make the comparison
-      faster. If you are not going to comparing strings multiple times, then
-      using the :class:`Collator` object is generally faster, since it only
-      processes as much of the string as needed to make a comparison.
+      Use the :class:`!CollationKey` objects instead of :class:`Collator` to
+      compare strings multiple times. A :class:`!CollationKey` preprocesses the
+      comparison information from the :class:`Collator` object to make the
+      comparison faster. If you are not going to comparing strings multiple
+      times, then using the :class:`Collator` object is generally faster, since
+      it only processes as much of the string as needed to make a comparison.
 
       .. seealso::
 
@@ -26,8 +26,8 @@ void init_sortkey(py::module &m) {
       )doc");
 
   ck.def(py::init<>(), R"doc(
-      Initialize a ``CollationKey`` instance as an empty collation key based on
-      the null string.
+      Initialize a :class:`!CollationKey` instance as an empty collation key
+      based on the null string.
 
       An empty collation key contains no sorting information. When comparing
       two empty collation keys, the result is
@@ -43,8 +43,8 @@ void init_sortkey(py::module &m) {
                  reinterpret_cast<uint8_t *>(info.ptr), count);
            }),
            py::arg("values"), py::arg("count") = -1, R"doc(
-      Initialize a ``CollationKey`` instance with the specified collation key
-      values.
+      Initialize a :class:`!CollationKey` instance with the specified collation
+      key values.
 
       *values* is the collation key values.
 
@@ -60,7 +60,7 @@ void init_sortkey(py::module &m) {
          :meth:`.get_byte_array`
       )doc")
       .def(py::init<CollationKey &>(), py::arg("other"), R"doc(
-      Initialize a ``CollationKey`` instance from a copy of *other*.
+      Initialize a :class:`!CollationKey` instance from a copy of *other*.
       )doc");
 
   ck.def(

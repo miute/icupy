@@ -20,14 +20,14 @@ void init_udat(py::module &m) {
              Indicates tolerance of numeric data when String data may be
              assumed.
 
-             e.g.: :attr:`~UDateFormatField.UDAT_YEAR_NAME_FIELD`,
+             e.g.,: :attr:`~UDateFormatField.UDAT_YEAR_NAME_FIELD`,
              :attr:`~UDateFormatField.UDAT_STANDALONE_MONTH_FIELD`,
              :attr:`~UDateFormatField.UDAT_DAY_OF_WEEK_FIELD`
              )doc")
 #if (U_ICU_VERSION_MAJOR_NUM >= 56)
       .value("UDAT_PARSE_PARTIAL_LITERAL_MATCH",
              UDAT_PARSE_PARTIAL_LITERAL_MATCH, R"doc(
-             Indicates tolerance of a partial literal match e.g.
+             Indicates tolerance of a partial literal match e.g.,
              Accepting "--mon-02-march-2011" for a pattern of
              "'--: 'EEE-WW-MMMM-yyyy"
              )doc")
@@ -36,7 +36,7 @@ void init_udat(py::module &m) {
              Indicates tolerance of pattern mismatch between input data and
              specified format pattern.
 
-             e.g. Accepting "September" for a month pattern of MMM ("Sep")
+             e.g., Accepting "September" for a month pattern of MMM ("Sep")
              )doc")
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 56)
       .export_values()
@@ -429,7 +429,7 @@ Possible types of date format symbols.
              "")
 #if (U_ICU_VERSION_MAJOR_NUM >= 51)
       .value("UDAT_SHORTER_WEEKDAYS", UDAT_SHORTER_WEEKDAYS, R"doc(
-             The CLDR-style short weekday names, e.g. "Su", "Mo", etc.
+             The CLDR-style short weekday names, e.g., "Su", "Mo", etc.
 
              These are named "SHORTER" to contrast with the constants using
              SHORT above, which actually get the CLDR-style abbreviated

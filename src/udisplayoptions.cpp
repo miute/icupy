@@ -64,12 +64,12 @@ Represent all the display lengths.
              )doc")
       .value("UDISPOPT_DISPLAY_LENGTH_FULL", UDISPOPT_DISPLAY_LENGTH_FULL,
              R"doc(
-             Uses full names when generating a locale name, e.g.
+             Uses full names when generating a locale name, e.g.,
              "United States" for US.
              )doc")
       .value("UDISPOPT_DISPLAY_LENGTH_SHORT", UDISPOPT_DISPLAY_LENGTH_SHORT,
              R"doc(
-             Use short names when generating a locale name, e.g.
+             Use short names when generating a locale name, e.g.,
              "U.S." for US.
              )doc")
       .export_values()
@@ -136,12 +136,12 @@ Represent all the dialect handlings.
              )doc")
       .value("UDISPOPT_NAME_STYLE_STANDARD_NAMES",
              UDISPOPT_NAME_STYLE_STANDARD_NAMES, R"doc(
-             Use standard names when generating a locale name, e.g. en_GB
+             Use standard names when generating a locale name, e.g., en_GB
              displays as "English (United Kingdom)".
              )doc")
       .value("UDISPOPT_NAME_STYLE_DIALECT_NAMES",
              UDISPOPT_NAME_STYLE_DIALECT_NAMES, R"doc(
-             Use dialect names, when generating a locale name, e.g. en_GB
+             Use dialect names, when generating a locale name, e.g., en_GB
              displays as "British English".
              )doc")
       .export_values()

@@ -313,7 +313,7 @@ Possible number format styles.
              Defaults to :attr:`UNUM_CURRENCY_STANDARD` style (using currency
              symbol,
              e.g., "$1.00", with non-accounting style for negative values
-             e.g. using minus sign). The specific style may be specified using
+             e.g., using minus sign). The specific style may be specified using
              the -cf- locale key.
              )doc")
       .value("UNUM_PERCENT", UNUM_PERCENT, R"doc(

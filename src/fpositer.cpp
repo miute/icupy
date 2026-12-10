@@ -32,10 +32,12 @@ void init_fpositer(py::module &m) {
       )doc");
 
   fpi.def(py::init<>(), R"doc(
-      Initialize a ``FieldPositionIterator`` instance as an empty iterator.
+      Initialize a :class:`!FieldPositionIterator` instance as an empty
+      iterator.
       )doc")
       .def(py::init<const FieldPositionIterator &>(), py::arg("other"), R"doc(
-      Initialize a ``FieldPositionIterator`` instance from a copy of *other*.
+      Initialize a :class:`!FieldPositionIterator` instance from a copy of
+      *other*.
       )doc");
 
   fpi.def(

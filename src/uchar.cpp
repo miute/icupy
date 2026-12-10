@@ -1727,7 +1727,7 @@ For details about the properties see UAX #44: Unicode Character Database
              decomposition of any character (like a-umlaut in NFD and a Jamo
              T in an NFD(Hangul LVT)). ICU uses this
              property for segmenting a string for generating a set of
-             canonically equivalent strings, e.g. for
+             canonically equivalent strings, e.g., for
              canonical closure while processing collation tailoring rules.
              )doc")
       .value("UCHAR_PATTERN_SYNTAX", UCHAR_PATTERN_SYNTAX, R"doc(
@@ -2429,8 +2429,9 @@ Vertical Orientation constants.
                                     R"doc(
 Word Break constants.
 
-(:class:`UWordBreak` is a pre-existing enum type in ubrk.h for word break
-status tags.)
+.. note::
+
+   :class:`UWordBreak` is a pre-existing enum type for word break status tags.
 
 .. seealso::
 
@@ -2625,7 +2626,7 @@ status tags.)
       Return an immutable :class:`UCPMap` for the property with an enum,
       catalog, or integer type.
 
-      *property* must be [:attr:`~UProperty.UCHAR_INT_START`,
+      *property* must be in [:attr:`~UProperty.UCHAR_INT_START`,
       :attr:`~UProperty.UCHAR_INT_LIMIT`).
 
       .. seealso::
@@ -2640,7 +2641,7 @@ status tags.)
       Return the maximum value of the specified enum, integer, or binary-type
       Unicode property; 0 or -1 if the property is out of range.
 
-      *which* must be
+      *which* must be in
       [:attr:`~UProperty.UCHAR_BINARY_START`,
       :attr:`~UProperty.UCHAR_BINARY_LIMIT`) or
       [:attr:`~UProperty.UCHAR_INT_START`,
@@ -2670,7 +2671,7 @@ status tags.)
       Return the minimum value of the specified enum, integer, or binary-type
       Unicode property; 0 if the property is out of range.
 
-      *which* must be
+      *which* must be in
       [:attr:`~UProperty.UCHAR_BINARY_START`,
       :attr:`~UProperty.UCHAR_BINARY_LIMIT`) or
       [:attr:`~UProperty.UCHAR_INT_START`,
@@ -2691,7 +2692,7 @@ status tags.)
       *c* is the code point to be tested.
 
       *which* is the selector constant for :class:`UProperty` and specifies the
-      property to be checked. It must be one of the following:
+      property to be checked. It must be in
       [:attr:`~UProperty.UCHAR_BINARY_START`,
       :attr:`~UProperty.UCHAR_BINARY_LIMIT`),
       [:attr:`~UProperty.UCHAR_INT_START`,
@@ -2757,7 +2758,7 @@ status tags.)
       *c* is the code point to be tested.
 
       *which* is the selector constant for :class:`UProperty` and specifies the
-      binary property to check. It must be
+      binary property to check. It must be in
       [:attr:`~UProperty.UCHAR_BINARY_START`,
       :attr:`~UProperty.UCHAR_BINARY_LIMIT`).
 

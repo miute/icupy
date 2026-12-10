@@ -145,37 +145,38 @@ void init_unistrlist(py::module &m) {
       )doc");
 
   usl.def(py::init<>(), R"doc(
-      Initialize a ``UnicodeStringList`` instance as an empty list.
+      Initialize a :class:`!UnicodeStringList` instance as an empty list.
       )doc")
       .def(py::init<std::size_t>(), py::arg("size"), R"doc(
-      Initialize a ``UnicodeStringList`` instance with the specified size.
+      Initialize a :class:`!UnicodeStringList` instance with the specified
+      size.
 
       The list will be filled with empty string objects.
       )doc")
       .def(py::init<const icupy::UnicodeStringList &>(), py::arg("other"),
            R"doc(
-      Initialize a ``UnicodeStringList`` instance from a copy of *other*.
+      Initialize a :class:`!UnicodeStringList` instance from a copy of *other*.
 
       .. note::
 
          Each :class:`UnicodeString` object in *other* will be copied:
          changes made to objects after they are passed to
-         ``__init__()`` will not be reflected.
+         :meth:`!__init__` will not be reflected.
       )doc")
       .def(py::init<const std::list<UnicodeString> &>(), py::arg("iterable"),
            R"doc(
-      Initialize a ``UnicodeStringList`` instance with the specified
+      Initialize a :class:`!UnicodeStringList` instance with the specified
       *iterable*.
 
       .. note::
 
          Each :class:`UnicodeString` object in *iterable* will be copied:
          changes made to objects after they are passed to
-         ``__init__()`` will not be reflected.
+         :meth:`!__init__` will not be reflected.
       )doc")
       .def(py::init<const std::list<std::u16string> &>(), py::arg("iterable"),
            R"doc(
-      Initialize a ``UnicodeStringList`` instance with the specified
+      Initialize a :class:`!UnicodeStringList` instance with the specified
       *iterable*.
       )doc");
 
@@ -200,7 +201,7 @@ void init_unistrlist(py::module &m) {
          Each :class:`UnicodeString` object in this string list and in *other*
          will be copied:
          changes made to objects after they are passed to
-         ``__add__()`` will not be reflected.
+         :meth:`!__add__` will not be reflected.
       )doc")
       .def(
           "__add__",
@@ -223,7 +224,7 @@ void init_unistrlist(py::module &m) {
          Each :class:`UnicodeString` object in this string list and in *other*
          will be copied:
          changes made to objects after they are passed to
-         ``__add__()`` will not be reflected.
+         :meth:`!__add__` will not be reflected.
       )doc")
       .def(
           "__add__",
@@ -244,7 +245,7 @@ void init_unistrlist(py::module &m) {
       .. note::
 
          Each :class:`UnicodeString` object in this string list will be copied:
-         changes made to objects after they are passed to ``__add__()`` will
+         changes made to objects after they are passed to :meth:`!__add__` will
          not be reflected.
       )doc");
 
@@ -340,7 +341,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in this string list will be copied:
          changes made to objects after they are passed to
-         ``__getitem__()`` will not be reflected.
+         :meth:`!__getitem__` will not be reflected.
       )doc");
 
   usl.def("__iadd__",
@@ -353,7 +354,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in *other* will be copied:
          changes made to objects after they are passed to
-         ``__iadd__()`` will not be reflected.
+         :meth:`!__iadd__` will not be reflected.
       )doc")
       .def("__iadd__",
            py::overload_cast<const std::list<UnicodeString> &>(
@@ -365,7 +366,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in *other* will be copied:
          changes made to objects after they are passed to
-         ``__iadd__()`` will not be reflected.
+         :meth:`!__iadd__` will not be reflected.
       )doc")
       .def("__iadd__",
            py::overload_cast<const std::list<std::u16string> &>(
@@ -419,7 +420,7 @@ void init_unistrlist(py::module &m) {
 
          An instance of :class:`UnicodeString` will be copied:
          changes made to the object after it is passed to
-         ``__setitem__()`` will not be reflected.
+         :meth:`!__setitem__` will not be reflected.
       )doc")
       .def(
           "__setitem__",
@@ -457,7 +458,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in *values* will be copied:
          changes made to objects after they are passed to
-         ``__setitem__()`` will not be reflected.
+         :meth:`!__setitem__` will not be reflected.
       )doc");
 
   usl.def("append",
@@ -470,7 +471,7 @@ void init_unistrlist(py::module &m) {
 
          An instance of :class:`UnicodeString` will be copied:
          changes made to the object after it is passed to
-         ``append()`` will not be reflected.
+         :meth:`!append` will not be reflected.
       )doc");
 
   usl.def("clear", &icupy::UnicodeStringList::clear, R"doc(
@@ -492,7 +493,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in *other* will be copied:
          changes made to objects after they are passed to
-         ``extend()`` will not be reflected.
+         :meth:`!extend` will not be reflected.
       )doc")
       .def("extend",
            py::overload_cast<const std::list<UnicodeString> &>(
@@ -504,7 +505,7 @@ void init_unistrlist(py::module &m) {
 
          Each :class:`UnicodeString` object in *other* will be copied:
          changes made to objects after they are passed to
-         ``extend()`` will not be reflected.
+         :meth:`!extend` will not be reflected.
       )doc")
       .def("extend",
            py::overload_cast<const std::list<std::u16string> &>(
@@ -535,7 +536,7 @@ void init_unistrlist(py::module &m) {
 
          An instance of :class:`UnicodeString` will be copied:
          changes made to the object after it is passed to
-         ``insert()`` will not be reflected.
+         :meth:`!insert` will not be reflected.
       )doc");
 
   usl.def("pop", py::overload_cast<int32_t>(&icupy::UnicodeStringList::pop),

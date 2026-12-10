@@ -593,12 +593,12 @@ a time zone transition.
   Time zone transition types for ``ucal_getTimeZoneTransitionDate()``.
   )doc")
       .value("UCAL_TZ_TRANSITION_NEXT", UCAL_TZ_TRANSITION_NEXT, R"doc(
-             Get the next transition after the current date, i.e. excludes
+             Get the next transition after the current date, i.e., excludes
              the current date.
              )doc")
       .value("UCAL_TZ_TRANSITION_NEXT_INCLUSIVE",
              UCAL_TZ_TRANSITION_NEXT_INCLUSIVE, R"doc(
-             Get the next transition on or after the current date, i.e. may
+             Get the next transition on or after the current date, i.e., may
              include the current date.
              )doc")
       .value("UCAL_TZ_TRANSITION_PREVIOUS", UCAL_TZ_TRANSITION_PREVIOUS, R"doc(

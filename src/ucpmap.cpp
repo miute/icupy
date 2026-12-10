@@ -130,7 +130,7 @@ should use :attr:`UCPMAP_RANGE_NORMAL`.
                action, context.value_or(nullptr));
          }),
          py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UCPMapValueFilter`` instance with the specified
+      Initialize a :class:`!UCPMapValueFilter` instance with the specified
       callback function and the user context.
 
       *action* is a callback function that modifies the value of the map.
@@ -155,7 +155,7 @@ should use :attr:`UCPMAP_RANGE_NORMAL`.
          *value* is the original value for the code point in the map.
 
          The return value is the modified value for the code point in the map.
-         It must be a signed 32-bit integer
+         It is a signed 32-bit integer and must be in
          [:attr:`INT32_MIN`, :attr:`INT32_MAX`].
       )doc");
 
@@ -186,7 +186,7 @@ should use :attr:`UCPMAP_RANGE_NORMAL`.
       *ucpmap* is a map that associates Unicode code points with integer
       values.
 
-      *c* is a code point and must be [0, 0x10FFFF].
+      *c* is a code point and must be in [0, 0x10FFFF].
 
       .. seealso::
 

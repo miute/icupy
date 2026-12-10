@@ -10,18 +10,18 @@ void init_parsepos(py::module &m) {
   // class icu::ParsePosition
   //
   py::class_<ParsePosition, UObject> pp(m, "ParsePosition", R"doc(
-      ``ParsePosition`` is a simple class used by :class:`Format` and its
+      :class:`!ParsePosition` is a simple class used by :class:`Format` and its
       subclasses to keep track of the current position during parsing.
       )doc");
 
   pp.def(py::init<>(), R"doc(
-      Initialize a ``ParsePosition`` instance with an index of 0.
+      Initialize a :class:`!ParsePosition` instance with an index of 0.
       )doc")
       .def(py::init<int32_t>(), py::arg("new_index"), R"doc(
-      Initialize a ``ParsePosition`` instance with the specified index.
+      Initialize a :class:`!ParsePosition` instance with the specified index.
       )doc")
       .def(py::init<const ParsePosition &>(), py::arg("other"), R"doc(
-      Initialize a ``ParsePosition`` instance from a copy of *other*.
+      Initialize a :class:`!ParsePosition` instance from a copy of *other*.
       )doc");
 
   pp.def("__copy__", &ParsePosition::clone, R"doc(

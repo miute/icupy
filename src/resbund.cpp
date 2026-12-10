@@ -256,7 +256,7 @@ void init_resbund(py::module &m) {
         return icupy::VersionInfo(version_info);
       },
       R"doc(
-      Return the version information associated with this ``ResourceBundle``.
+      Return the version information associated with this resource bundle.
       )doc");
 
   res.def("has_next",

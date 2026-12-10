@@ -37,9 +37,9 @@ void init_symtable(py::module &m) {
       Abstract base class for symbol tables used in :class:`UnicodeSet` pattern
       parsing.
 
-      ``SymbolTable`` provides two kinds of lookup functions: symbol name to
-      value, and character to :class:`UnicodeMatcher`. It also defines parsing
-      rules for symbol references beginning with :attr:`SYMBOL_REF`.
+      :class:`!SymbolTable` provides two kinds of lookup functions: symbol name
+      to value, and character to :class:`UnicodeMatcher`. It also defines
+      parsing rules for symbol references beginning with :attr:`SYMBOL_REF`.
 
       .. important::
 
@@ -112,7 +112,7 @@ void init_symtable(py::module &m) {
       )doc");
 
   st.def(py::init<>(), R"doc(
-      Initialize a ``SymbolTable`` instance.
+      Initialize a :class:`!SymbolTable` instance.
 
       .. important::
 
@@ -133,7 +133,8 @@ void init_symtable(py::module &m) {
 
       .. important::
 
-         The returned text object must outlive this symbol table object.
+         Ownership of the returned text object must be owned by the symbol
+         table object.
       )doc");
 
   // for docstring only
@@ -152,23 +153,30 @@ void init_symtable(py::module &m) {
 
       .. important::
 
-         The returned ``UnicodeFunctor`` object must outlive this symbol table
-         object.
+         Ownership of the returned :class:`UnicodeFunctor` object must be owned
+         by the symbol table object.
       )doc");
 
   // for docstring only
   // pybind11 throws RuntimeError if not implemented in Python subclass
   st.def("parse_reference", &SymbolTable::parseReference, py::arg("text"),
          py::arg("pos"), py::arg("limit"), R"doc(
-      Parse the symbol reference name from the specified string and return the
-      result.
+      Parse a symbol reference name from the specified string and return the
+      parsed name, or an empty string if not a valid symbol reference name.
 
-      *text* is the text to parse for the name.
+      If a valid symbol reference name is not found, return an empty string and
+      do not change the value of *pos*. That is, if the character at position
+      *pos* cannot be the first character of a name, or if *pos* is greater
+      than or equal to *text.length()*, return an empty string. This indicates
+      that the character is an isolated :attr:`SYMBOL_REF` character.
 
-      *pos* on entry, is the index of the first character to parse. This is
-      the character following the ``SYMBOL_REF`` character. On exit, it is the
-      index after the last parsed character. If the parse failed, *pos* is
-      unchanged on exit.
+      *text* is the text to be parsed for the name.
+
+      *pos* is a :class:`ParsePosition` object used to keep track of the
+      parsing position. On input, it indicates the start position for parsing
+      the pattern. This is the character following a :attr:`SYMBOL_REF`
+      character. On output, it is updated to the position after the last
+      parsed character. If parsing fails, *pos* will remain unchanged.
 
       *limit* is the index after the last character to be parsed.
       )doc");

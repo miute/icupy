@@ -256,11 +256,11 @@ any chained callbacks.
   //
   py::class_<UConverterFromUnicodeArgs> fua(m, "UConverterFromUnicodeArgs",
                                             R"doc(
-Structure for the from-Unicode callback function parameter.
+      Structure for the from-Unicode callback function parameter.
 
-.. seealso::
+      .. seealso::
 
-   :class:`UConverterFromUCallback`
+         :class:`UConverterFromUCallback`
       )doc");
 
   fua.def_property_readonly(
@@ -278,11 +278,11 @@ Structure for the from-Unicode callback function parameter.
   //
   py::class_<UConverterToUnicodeArgs> fta(m, "UConverterToUnicodeArgs",
                                           R"doc(
-Structure for the to-Unicode callback function parameter.
+      Structure for the to-Unicode callback function parameter.
 
-.. seealso::
+      .. seealso::
 
-   :class:`UConverterToUCallback`
+         :class:`UConverterToUCallback`
       )doc");
 
   fta.def_property_readonly(
@@ -352,11 +352,11 @@ Structure for the to-Unicode callback function parameter.
                  action, context.value_or(nullptr));
            }),
            py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterFromUCallback`` instance with the specified
-      callback function and the user context.
+      Initialize a :class:`!UConverterFromUCallback` instance with the
+      specified callback function and user context.
 
       *action* is the from-Unicode callback function that is called when the
-      converter detects an illegal or invalid Unicode sequence.
+      converter finds an illegal or invalid sequence.
 
       *context* is the callback's context data.
 
@@ -461,27 +461,27 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterFromUCallbackEscape`` instance with
+      Initialize a :class:`!UConverterFromUCallbackEscape` instance with
       :func:`UCNV_FROM_U_CALLBACK_ESCAPE` callback function and the specified
       user context.
 
       *context* is a callback option with the following values:
 
       - :attr:`UCNV_ESCAPE_ICU` or ``None``: substitutes the ILLEGAL SEQUENCE
-        with the hexadecimal representation in the format %UXXXX,
-        e.g. "%UFFFE\\xac%UC8FE".
+        with the hexadecimal representation in the format ``%UXXXX``
+        (e.g., "%UFFFE\\xac%UC8FE").
       - :attr:`UCNV_ESCAPE_JAVA`: substitutes the ILLEGAL SEQUENCE with the
-        hexadecimal representation in the format \\uXXXX,
-        e.g. "\\\\uFFFE\\xac\\\\uC8FE".
+        hexadecimal representation in the format ``\\uXXXX``
+        (e.g., "\\\\uFFFE\\xac\\\\uC8FE").
       - :attr:`UCNV_ESCAPE_C`: substitutes the ILLEGAL SEQUENCE with the
-        hexadecimal representation in the format \\uXXXX,
-        e.g. "\\\\uFFFE\\xac\\\\uC8FE".
+        hexadecimal representation in the format ``\\uXXXX``
+        (e.g., "\\\\uFFFE\\xac\\\\uC8FE").
       - :attr:`UCNV_ESCAPE_XML_DEC`: substitutes the ILLEGAL SEQUENCE with the
-        decimal representation in the format &#DDDDD;,
-        e.g. "&#65534;\\xac;&#51454;".
+        decimal representation in the format ``&#DDDDD;``
+        (e.g., "&#65534;\\xac;&#51454;").
       - :attr:`UCNV_ESCAPE_XML_HEX`: substitutes the ILLEGAL SEQUENCE with the
-        decimal representation in the format &#xXXXX;
-        e.g. "&#xFFFE;\\xac;&#xC8FE;".
+        decimal representation in the format ``&#xXXXX;``
+        (e.g., "&#xFFFE;\\xac;&#xC8FE;").
 
       .. important::
 
@@ -527,14 +527,14 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterFromUCallbackSkip`` instance with
+      Initialize a :class:`!UConverterFromUCallbackSkip` instance with
       :func:`UCNV_FROM_U_CALLBACK_SKIP` callback function and the specified
       user context.
 
       *context* is a callback option with the following values:
 
-      - :attr:`UCNV_SKIP_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and throws
-        an :class:`ICUError` exception.
+      - :attr:`UCNV_SKIP_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and raises
+        an :exc:`ICUError` exception.
       - ``None``: skips any ILLEGAL SEQUENCE.
 
       .. important::
@@ -580,12 +580,12 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterFromUCallbackStop`` instance with
+      Initialize a :class:`!UConverterFromUCallbackStop` instance with
       :func:`UCNV_FROM_U_CALLBACK_STOP` callback function and the specified
       user context.
 
-      This from-Unicode callback will stop at the ILLEGAL SEQUENCE and throw an
-      :class:`ICUError` exception.
+      This from-Unicode callback will stop at the ILLEGAL SEQUENCE and raise an
+      :exc:`ICUError` exception.
 
       *context* is reserved; specify ``None``.
       )doc");
@@ -599,7 +599,7 @@ Structure for the to-Unicode callback function parameter.
       Wrapper class for :func:`UCNV_FROM_U_CALLBACK_SUBSTITUTE` callback
       function.
 
-      This from-Unicode callback will substitute the ILLEGAL SEQUENCE, or
+      This from-Unicode callback will substitute the ILLEGAL SEQUENCE or
       UNASSIGNED SEQUENCE with the current substitution string for the
       converter.
 
@@ -635,14 +635,14 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterFromUCallbackSubstitute`` instance
+      Initialize a :class:`!UConverterFromUCallbackSubstitute` instance
       with :func:`UCNV_FROM_U_CALLBACK_SUBSTITUTE` callback function and
       the specified user context.
 
       *context* is a callback option with the following values:
 
-      - :attr:`UCNV_SUB_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and throws
-        an :class:`ICUError` exception.
+      - :attr:`UCNV_SUB_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and raises
+        an :exc:`ICUError` exception.
       - ``None``: substitutes any ILLEGAL SEQUENCE.
 
       .. important::
@@ -694,7 +694,7 @@ Structure for the to-Unicode callback function parameter.
          >>> with gc(icu.ucnv_open("Shift-JIS"), icu.ucnv_close) as cnv:
          ...     action = icu.UConverterToUCallback(to_unicode_cb)
          ...     old_action = icu.ucnv_set_to_u_call_back(cnv, action)
-         ...     src = b"\x61\xeb\x40\x62"  # 0xeb 0x40: UCNV_UNASSIGNED
+         ...     src = b"\x61\xeb\x40\x62"  # 0xeb 0x40: UNASSIGNED SEQUENCE
          ...     s = icu.UnicodeString(src, -1, cnv)
          ...     str(s)
          ...
@@ -707,11 +707,11 @@ Structure for the to-Unicode callback function parameter.
                  action, context.value_or(nullptr));
            }),
            py::arg("action"), py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterToUCallback`` instance with the specified
-      callback function and the user context.
+      Initialize a :class:`!UConverterToUCallback` instance with the specified
+      callback function and user context.
 
       *action* is the to-Unicode callback function that is called when the
-      converter detects an illegal or invalid sequence.
+      converter finds an illegal or invalid sequence.
 
       *context* is the callback's context data.
 
@@ -814,7 +814,7 @@ Structure for the to-Unicode callback function parameter.
                      context.value_or(nullptr));
                }),
                py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterToUCallbackEscape`` instance with
+      Initialize a :class:`!UConverterToUCallbackEscape` instance with
       :func:`UCNV_TO_U_CALLBACK_ESCAPE` callback function and the specified
       user context.
 
@@ -871,14 +871,14 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterToUCallbackSkip`` instance with
+      Initialize a :class:`!UConverterToUCallbackSkip` instance with
       :func:`UCNV_TO_U_CALLBACK_SKIP` callback function and the specified user
       context.
 
       *context* is a callback option with the following values:
 
-      - :attr:`UCNV_SKIP_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and throws
-        an :class:`ICUError` exception.
+      - :attr:`UCNV_SKIP_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and raises
+        an :exc:`ICUError` exception.
       - ``None``: skips any ILLEGAL SEQUENCE.
 
       .. important::
@@ -924,12 +924,12 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterToUCallbackStop`` instance with
+      Initialize a :class:`!UConverterToUCallbackStop` instance with
       :func:`UCNV_TO_U_CALLBACK_STOP` callback function and the specified user
       context.
 
-      This to-Unicode callback will stop at the ILLEGAL SEQUENCE and throw an
-      :class:`ICUError` exception.
+      This to-Unicode callback will stop at the ILLEGAL SEQUENCE and raise an
+      :exc:`ICUError` exception.
 
       *context* is reserved; specify ``None``.
       )doc");
@@ -943,7 +943,7 @@ Structure for the to-Unicode callback function parameter.
       Wrapper class for :func:`UCNV_TO_U_CALLBACK_SUBSTITUTE` callback
       function.
 
-      This to-Unicode callback will substitute the ILLEGAL SEQUENCE, or
+      This to-Unicode callback will substitute the ILLEGAL SEQUENCE or
       UNASSIGNED SEQUENCE with the Unicode substitution character, U+FFFD.
 
       .. seealso::
@@ -975,14 +975,14 @@ Structure for the to-Unicode callback function parameter.
             context.value_or(nullptr));
       }),
       py::arg("context") = std::nullopt, R"doc(
-      Initialize a ``UConverterToUCallbackSubstitute`` instance
+      Initialize a :class:`!UConverterToUCallbackSubstitute` instance
       with :func:`UCNV_TO_U_CALLBACK_SUBSTITUTE` callback function and
       the specified user context.
 
       *context* is a callback option with the following values:
 
-      - :attr:`UCNV_SUB_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and throws
-        an :class:`ICUError` exception.
+      - :attr:`UCNV_SUB_STOP_ON_ILLEGAL`: stops at ILLEGAL SEQUENCE and raises
+        an :exc:`ICUError` exception.
       - ``None``: substitutes any ILLEGAL SEQUENCE.
 
       .. important::
@@ -1117,7 +1117,7 @@ Structure for the to-Unicode callback function parameter.
       py::arg("context"), py::arg("args").none(false), py::arg("code_units"),
       py::arg("length"), py::arg("code_point"), py::arg("reason"),
       py::arg("error_code"), R"doc(
-      Substitute the ILLEGAL SEQUENCE, or UNASSIGNED SEQUENCE with the current
+      Substitute the ILLEGAL SEQUENCE or UNASSIGNED SEQUENCE with the current
       substitution string for the converter.
 
       .. note::
@@ -1255,7 +1255,7 @@ Structure for the to-Unicode callback function parameter.
       },
       py::arg("context"), py::arg("args").none(false), py::arg("code_units"),
       py::arg("length"), py::arg("reason"), py::arg("error_code"), R"doc(
-      Substitute the ILLEGAL SEQUENCE, or UNASSIGNED SEQUENCE with the Unicode
+      Substitute the ILLEGAL SEQUENCE or UNASSIGNED SEQUENCE with the Unicode
       substitution character, U+FFFD.
 
       .. note::

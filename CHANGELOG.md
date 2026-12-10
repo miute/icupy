@@ -3,6 +3,10 @@
 <!-- 2026-12-10/ -->
 ## Unreleased
 
+### Changed
+
+- Update docstring ([#278])
+
 ### Added
 
 - Add support for Python 3.15 ([#277])
@@ -461,3 +465,4 @@ Initial release.
 [#271]: https://github.com/miute/icupy/pull/271
 [#276]: https://github.com/miute/icupy/pull/276
 [#277]: https://github.com/miute/icupy/pull/277
+[#278]: https://github.com/miute/icupy/pull/278

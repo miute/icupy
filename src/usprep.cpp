@@ -29,50 +29,50 @@ Enums for the standard StringPrep profile types supported by
 :func:`usprep_open_by_type`.
       )doc")
       .value("USPREP_RFC3491_NAMEPREP", USPREP_RFC3491_NAMEPREP, R"doc(
-             RFC3491 Nameprep.
+             :rfc:`3491` Nameprep.
              )doc")
       .value("USPREP_RFC3530_NFS4_CS_PREP", USPREP_RFC3530_NFS4_CS_PREP, R"doc(
-             RFC3530 nfs4_cs_prep.
+             :rfc:`3530` nfs4_cs_prep.
              )doc")
       .value("USPREP_RFC3530_NFS4_CS_PREP_CI", USPREP_RFC3530_NFS4_CS_PREP_CI,
              R"doc(
-             RFC3530 nfs4_cs_prep with case insensitive option.
+             :rfc:`3530` nfs4_cs_prep with case insensitive option.
              )doc")
       .value("USPREP_RFC3530_NFS4_CIS_PREP", USPREP_RFC3530_NFS4_CIS_PREP,
              R"doc(
-             RFC3530 nfs4_cis_prep.
+             :rfc:`3530` nfs4_cis_prep.
              )doc")
       .value("USPREP_RFC3530_NFS4_MIXED_PREP_PREFIX",
              USPREP_RFC3530_NFS4_MIXED_PREP_PREFIX, R"doc(
-             RFC3530 nfs4_mixed_prep for prefix.
+             :rfc:`3530` nfs4_mixed_prep for prefix.
              )doc")
       .value("USPREP_RFC3530_NFS4_MIXED_PREP_SUFFIX",
              USPREP_RFC3530_NFS4_MIXED_PREP_SUFFIX, R"doc(
-             RFC3530 nfs4_mixed_prep for suffix.
+             :rfc:`3530` nfs4_mixed_prep for suffix.
              )doc")
       .value("USPREP_RFC3722_ISCSI", USPREP_RFC3722_ISCSI, R"doc(
-             RFC3722 iSCSI.
+             :rfc:`3722` iSCSI.
              )doc")
       .value("USPREP_RFC3920_NODEPREP", USPREP_RFC3920_NODEPREP, R"doc(
-             RFC3920 XMPP Nodeprep.
+             :rfc:`3920` XMPP Nodeprep.
              )doc")
       .value("USPREP_RFC3920_RESOURCEPREP", USPREP_RFC3920_RESOURCEPREP, R"doc(
-             RFC3920 XMPP Resourceprep.
+             :rfc:`3920` XMPP Resourceprep.
              )doc")
       .value("USPREP_RFC4011_MIB", USPREP_RFC4011_MIB, R"doc(
-             RFC4011 Policy MIB Stringprep.
+             :rfc:`4011` Policy MIB Stringprep.
              )doc")
       .value("USPREP_RFC4013_SASLPREP", USPREP_RFC4013_SASLPREP, R"doc(
-             RFC4013 SASLprep.
+             :rfc:`4013` SASLprep.
              )doc")
       .value("USPREP_RFC4505_TRACE", USPREP_RFC4505_TRACE, R"doc(
-             RFC4505 trace.
+             :rfc:`4505` trace.
              )doc")
       .value("USPREP_RFC4518_LDAP", USPREP_RFC4518_LDAP, R"doc(
-             RFC4518 LDAP.
+             :rfc:`4518` LDAP.
              )doc")
       .value("USPREP_RFC4518_LDAP_CI", USPREP_RFC4518_LDAP_CI, R"doc(
-             RFC4518 LDAP for case ignore, numeric and stored prefix matching
+             :rfc:`4518` LDAP for case ignore, numeric and stored prefix matching
              rules.
              )doc")
       .export_values()
@@ -83,7 +83,7 @@ Enums for the standard StringPrep profile types supported by
   //
   py::class_<icupy::UStringPrepProfilePtr>(m, "UStringPrepProfile", R"doc(
        UStringPrepProfile structure for the StingPrep framework as defined
-       in RFC 3454.
+       in :rfc:`3454`.
 
        .. seealso::
 

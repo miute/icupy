@@ -12,8 +12,8 @@ void init_errorcode(py::module &m) {
       )doc");
 
   ec.def(py::init<>(), R"doc(
-      Initialize an ``ErrorCode`` instance with the :class:`UErrorCode` value
-      set to :attr:`~UErrorCode.U_ZERO_ERROR`.
+      Initialize an :class:`!ErrorCode` instance with the :class:`UErrorCode`
+      value set to :attr:`~UErrorCode.U_ZERO_ERROR`.
       )doc");
 
   ec.def(

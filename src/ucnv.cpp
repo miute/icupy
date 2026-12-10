@@ -685,8 +685,8 @@ Selectors for Unicode sets that can be returned by
         return std::make_unique<icupy::UConverterPtr>(p);
       },
       py::arg("converter_name") = std::nullopt, R"doc(
-      Create a new ``UConverter`` object with the name of a coded character
-      set.
+      Create a new :class:`UConverter` object with the name of a coded
+      character set.
 
       *converter_name* is the name of the coded character set table. This may
       have options appended to the string. IANA alias character set names,
@@ -739,7 +739,7 @@ Selectors for Unicode sets that can be returned by
         return std::make_unique<icupy::UConverterPtr>(p);
       },
       py::arg("codepage"), py::arg("platform"), R"doc(
-      Create a new ``UConverter`` object from a CCSID number and platform
+      Create a new :class:`UConverter` object from a CCSID number and platform
       pair.
 
       *codepage* is the codepage number used to create a converter.
@@ -788,8 +788,8 @@ Selectors for Unicode sets that can be returned by
         return std::make_unique<icupy::UConverterPtr>(p);
       },
       py::arg("package_name"), py::arg("converter_name"), R"doc(
-      Create a new ``UConverter`` object from the package name and converter
-      name.
+      Create a new :class:`UConverter` object from the package name and
+      converter name.
 
       *package_name* is the name of the package.
 

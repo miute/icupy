@@ -71,7 +71,7 @@ void init_regex(py::module &m) {
           py::arg("regexp"), py::arg("flags"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def(
           // [3] RegexMatcher::RegexMatcher
@@ -101,7 +101,7 @@ void init_regex(py::module &m) {
           py::arg("regexp"), py::arg("input"), py::arg("flags"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -132,7 +132,7 @@ void init_regex(py::module &m) {
           py::arg("dest"), py::arg("replacement"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def("append_tail",
@@ -151,7 +151,7 @@ void init_regex(py::module &m) {
           py::arg("dest"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -262,7 +262,7 @@ void init_regex(py::module &m) {
       py::arg("dest") = std::nullopt, R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -322,7 +322,7 @@ void init_regex(py::module &m) {
           py::arg("group_num"), py::arg("dest"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def("group",
            [](const RegexMatcher &self) {
@@ -348,7 +348,7 @@ void init_regex(py::module &m) {
           py::arg("dest"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def("group_count", &RegexMatcher::groupCount);
@@ -375,7 +375,7 @@ void init_regex(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -485,7 +485,7 @@ void init_regex(py::module &m) {
           py::arg("replacement"), py::arg("dest"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -515,7 +515,7 @@ void init_regex(py::module &m) {
           py::arg("replacement"), py::arg("dest"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def("require_end",
@@ -544,7 +544,7 @@ void init_regex(py::module &m) {
           py::arg("input"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -713,7 +713,7 @@ void init_regex(py::module &m) {
           R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rm.def(
@@ -850,7 +850,7 @@ void init_regex(py::module &m) {
           py::arg("regex"), py::arg("flags"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def_static(
           "compile",
@@ -865,7 +865,7 @@ void init_regex(py::module &m) {
           py::arg("regex"), py::arg("flags"), py::arg("pe"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc")
       .def_static(
           "compile",
@@ -880,7 +880,7 @@ void init_regex(py::module &m) {
           py::arg("regex"), py::arg("pe"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rp.def("flags", &RegexPattern::flags);
@@ -961,7 +961,7 @@ void init_regex(py::module &m) {
           py::arg("regex"), py::arg("input"), py::arg("pe"), R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rp.def("pattern", &RegexPattern::pattern);
@@ -979,7 +979,7 @@ void init_regex(py::module &m) {
       R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   rp.def(
@@ -1020,6 +1020,6 @@ void init_regex(py::module &m) {
           R"doc(
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 }

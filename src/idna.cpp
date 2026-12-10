@@ -13,13 +13,13 @@ void init_idna(py::module &m) {
       )doc");
 
   info.def(py::init<>(), R"doc(
-      Initialize an ``IDNAInfo`` instance.
+      Initialize an :class:`!IDNAInfo` instance.
       )doc");
 
   info.def("get_errors", &IDNAInfo::getErrors, R"doc(
       Return a bit set indicating :class:`IDNA` processing errors.
 
-      0 if no errors. See UIDNA_ERROR\_... constants.
+      0 if no errors. See UIDNA_ERROR\_\* constants.
 
       .. seealso::
 
@@ -58,7 +58,7 @@ void init_idna(py::module &m) {
       Abstract base class for IDNA processing.
 
       For more information, see http://www.unicode.org/reports/tr46/ and
-      http://www.ietf.org/rfc/rfc3490.txt.
+      :rfc:`3490`.
 
       .. note::
 
@@ -94,7 +94,7 @@ void init_idna(py::module &m) {
         return result;
       },
       py::arg("options"), R"doc(
-      Create a new ``IDNA`` instance which implements UTS #46.
+      Create a new :class:`!IDNA` instance which implements UTS #46.
 
       *options* is a bit set to modify processing and error checking. It must
       include either :attr:`~UIDNAOption.UIDNA_DEFAULT` or

@@ -56,9 +56,8 @@ Enum constants for :meth:`MessagePattern.validate_argument_name`.
 
 .. warning::
 
-   ``UMessagePatternArgName`` is not standard. Do not use the fully qualified
-   name as this name may change in the future.
-  )doc")
+   Do not use the fully qualified name. It may change without notice.
+      )doc")
       .value("UMSGPAT_ARG_NAME_NOT_NUMBER", UMSGPAT_ARG_NAME_NOT_NUMBER, R"doc(
              Return value from :meth:`MessagePattern.validate_argument_name`
              for when the string is a valid "pattern identifier" but not a

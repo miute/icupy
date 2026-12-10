@@ -17,7 +17,7 @@ Note, the specific numeric values are internal and may change.
       .value("UDISPCTX_STANDARD_NAMES", UDISPCTX_STANDARD_NAMES, R"doc(
              A possible setting for
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DIALECT_HANDLING`:
-             use standard names when generating a locale name, e.g.
+             use standard names when generating a locale name, e.g.,
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DIALECT_HANDLING` can be
              set to one of UDISPCTX_STANDARD_NAMES or UDISPCTX_DIALECT_NAMES.
 
@@ -27,7 +27,7 @@ Note, the specific numeric values are internal and may change.
       .value("UDISPCTX_DIALECT_NAMES", UDISPCTX_DIALECT_NAMES, R"doc(
              A possible setting for
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DIALECT_HANDLING`: use
-             dialect names, when generating a locale name, e.g. en_GB displays
+             dialect names, when generating a locale name, e.g., en_GB displays
              as "British English".
              )doc")
       .value("UDISPCTX_CAPITALIZATION_NONE", UDISPCTX_CAPITALIZATION_NONE,
@@ -75,7 +75,7 @@ Note, the specific numeric values are internal and may change.
       .value("UDISPCTX_LENGTH_FULL", UDISPCTX_LENGTH_FULL, R"doc(
              A possible setting for
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DISPLAY_LENGTH`:
-             use full names when generating a locale name, e.g.
+             use full names when generating a locale name, e.g.,
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DISPLAY_LENGTH` can be
              set to one of UDISPCTX_LENGTH_FULL or UDISPCTX_LENGTH_SHORT.
 
@@ -85,7 +85,7 @@ Note, the specific numeric values are internal and may change.
       .value("UDISPCTX_LENGTH_SHORT", UDISPCTX_LENGTH_SHORT, R"doc(
              A possible setting for
              :attr:`~UDisplayContextType.UDISPCTX_TYPE_DISPLAY_LENGTH`:
-             use short names when generating a locale name, e.g. "U.S." for US.
+             use short names when generating a locale name, e.g., "U.S." for US.
              )doc")
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 54)
 #if (U_ICU_VERSION_MAJOR_NUM >= 58)
@@ -123,13 +123,13 @@ Note, the specific numeric values are internal and may change.
       )doc")
       .value("UDISPCTX_TYPE_DIALECT_HANDLING", UDISPCTX_TYPE_DIALECT_HANDLING,
              R"doc(
-             Type to retrieve the dialect handling setting, e.g.
+             Type to retrieve the dialect handling setting, e.g.,
              :attr:`~UDisplayContext.UDISPCTX_STANDARD_NAMES` or
              :attr:`~UDisplayContext.UDISPCTX_DIALECT_NAMES`.
              )doc")
       .value("UDISPCTX_TYPE_CAPITALIZATION", UDISPCTX_TYPE_CAPITALIZATION,
              R"doc(
-             Type to retrieve the capitalization context setting, e.g.
+             Type to retrieve the capitalization context setting, e.g.,
              :attr:`~UDisplayContext.UDISPCTX_CAPITALIZATION_NONE`,
              :attr:`~UDisplayContext.UDISPCTX_CAPITALIZATION_FOR_MIDDLE_OF_SENTENCE`,
              :attr:`~UDisplayContext.UDISPCTX_CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE`,
@@ -138,7 +138,7 @@ Note, the specific numeric values are internal and may change.
 #if (U_ICU_VERSION_MAJOR_NUM >= 54)
       .value("UDISPCTX_TYPE_DISPLAY_LENGTH", UDISPCTX_TYPE_DISPLAY_LENGTH,
              R"doc(
-             Type to retrieve the display length setting, e.g.
+             Type to retrieve the display length setting, e.g.,
              :attr:`~UDisplayContext.UDISPCTX_LENGTH_FULL`,
              :attr:`~UDisplayContext.UDISPCTX_LENGTH_SHORT`.
              )doc")
@@ -146,7 +146,7 @@ Note, the specific numeric values are internal and may change.
 #if (U_ICU_VERSION_MAJOR_NUM >= 58)
       .value("UDISPCTX_TYPE_SUBSTITUTE_HANDLING",
              UDISPCTX_TYPE_SUBSTITUTE_HANDLING, R"doc(
-             Type to retrieve the substitute handling setting, e.g.
+             Type to retrieve the substitute handling setting, e.g.,
              :attr:`~UDisplayContext.UDISPCTX_SUBSTITUTE`,
              :attr:`~UDisplayContext.UDISPCTX_NO_SUBSTITUTE`.
              )doc")

@@ -22,8 +22,8 @@ class Enumeration(Iterator, Sized):
 
         .. note::
 
-           :func:`~icupy.icu.uenum_close()` is called when this instance is
-           destroyed. Do not reuse *en*.
+           Do not reuse *en*. :func:`~icupy.icu.uenum_close` will be called
+           when this instance is destroyed.
         """
         self._en = en
         self._count = cast(int, icu.uenum_count(en))

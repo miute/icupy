@@ -143,7 +143,7 @@ void init_rbbi(py::module &m) {
       R"doc(
       Return the iterator object.
 
-      The text boundary is reset to the start.
+      The text boundary is reset to start.
 
       .. seealso::
 
@@ -198,13 +198,13 @@ void init_rbbi(py::module &m) {
       py::arg("it").none(false), R"doc(
       Change the text over which this operates.
 
-      The text boundary is reset to the start.
+      The text boundary is reset to start.
 
       .. note::
 
-         An instance of ``CharacterIterator`` will be copied: changes made to
-         the iterator object after passing it to ``BreakIterator`` will not be
-         reflected.
+         An instance of :class:`CharacterIterator` will be copied: changes
+         made to the iterator object after passing it to the break iterator
+         will not be reflected.
 
       .. note::
 
@@ -238,8 +238,8 @@ void init_rbbi(py::module &m) {
         return result;
       },
       py::arg("where"), R"doc(
-      Create a new ``BreakIterator`` instance for character-breaks using the
-      specified locale.
+      Create a new :class:`!BreakIterator` instance for character-breaks using
+      the specified locale.
 
       Character breaks are boundaries of combining character sequences.
       )doc");
@@ -256,7 +256,7 @@ void init_rbbi(py::module &m) {
         return result;
       },
       py::arg("where"), R"doc(
-      Create a new ``BreakIterator`` instance for line-breaks using the
+      Create a new :class:`!BreakIterator` instance for line-breaks using the
       specified locale.
 
       Line breaks are logically possible line breaks, actual line breaks are
@@ -276,8 +276,8 @@ void init_rbbi(py::module &m) {
         return result;
       },
       py::arg("where"), R"doc(
-      Create a new ``BreakIterator`` instance for sentence-breaks using the
-      specified locale.
+      Create a new :class:`!BreakIterator`` instance for sentence-breaks using
+      the specified locale.
       )doc");
 
   bi.def_static(
@@ -292,8 +292,8 @@ void init_rbbi(py::module &m) {
         return result;
       },
       py::arg("where"), R"doc(
-      Create a new ``BreakIterator`` instance for title-casing breaks using the
-      specified locale.
+      Create a new :class:`!BreakIterator` instance for title-casing breaks
+      using the specified locale.
 
       The iterator returned locates title boundaries as described for
       Unicode 3.2 only. For Unicode 4.0 and above title boundary iteration,
@@ -316,8 +316,8 @@ void init_rbbi(py::module &m) {
         return result;
       },
       py::arg("where"), R"doc(
-      Create a new ``BreakIterator`` instance for word-breaks using the
-      specified locale.
+      Create a new :class:`!BreakIterator` instance for word-breaks using
+      the specified locale.
 
       Word breaks are useful for word selection (ex. double click).
       )doc");
@@ -478,7 +478,7 @@ void init_rbbi(py::module &m) {
 
       .. version-deprecated:: 0.25
 
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   bi.def(
@@ -541,7 +541,7 @@ void init_rbbi(py::module &m) {
          py::arg("text"), R"doc(
       Change the text over which this operates.
 
-      The text boundary is reset to the start.
+      The text boundary is reset to start.
 
       .. important::
 
@@ -559,11 +559,7 @@ void init_rbbi(py::module &m) {
           py::arg("text"), R"doc(
       Change the text over which this operates.
 
-      The text boundary is reset to the start.
-
-      .. version-deprecated:: 0.25
-
-         Abstract Unicode Text API (UText) is no longer supported. Do not use.
+      The text boundary is reset to start.
 
       .. important::
 
@@ -571,6 +567,10 @@ void init_rbbi(py::module &m) {
          The caller can immediately close or reuse the :class:`UText` passed
          as a parameter, but the underlying text itself must outlive this break
          iterator object.
+
+      .. version-deprecated:: 0.25
+
+         Do not use. Abstract Unicode Text API (UText) is no longer supported.
       )doc");
 
   // TODO: Implement "static UBool BreakIterator::unregister(URegistryKey key,
@@ -596,7 +596,8 @@ void init_rbbi(py::module &m) {
   rbbi.def(
           // [2] RuleBasedBreakIterator::RuleBasedBreakIterator
           py::init<const RuleBasedBreakIterator &>(), py::arg("other"), R"doc(
-      Initialize a ``RuleBasedBreakIterator`` instance from a copy of *other*.
+      Initialize a :class:`!RuleBasedBreakIterator` instance from a copy of
+      *other*.
       )doc")
       .def(
           // [3] RuleBasedBreakIterator::RuleBasedBreakIterator
@@ -611,8 +612,8 @@ void init_rbbi(py::module &m) {
             return result;
           }),
           py::arg("rules"), py::arg("parse_error"), R"doc(
-      Initialize a ``RuleBasedBreakIterator`` instance from a set of rules
-      specified as a string.
+      Initialize a :class:`!RuleBasedBreakIterator` instance from a set of
+      rules specified as a string.
 
       *rules* is a set of rules for breaks.
 
@@ -637,7 +638,7 @@ void init_rbbi(py::module &m) {
           }),
           py::keep_alive<1, 2>(), py::arg("compiled_rules"),
           py::arg("rule_length"), R"doc(
-      Initialize a ``RuleBasedBreakIterator`` instance from a set of
+      Initialize a :class:`!RuleBasedBreakIterator` instance from a set of
       precompiled binary rules.
 
       *compiled_rules* is a set of precompiled binary rules for breaks.

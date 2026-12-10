@@ -48,7 +48,7 @@ void init_fieldpos(py::module &m) {
         return FieldPosition::DONT_CARE;
       },
       R"doc(
-      ``DONT_CARE`` indicates that the caller does not need to specify a
+      :attr:`!DONT_CARE` indicates that the caller does not need to specify a
       field.
       )doc");
 
@@ -56,10 +56,10 @@ void init_fieldpos(py::module &m) {
   // class icu::FieldPosition
   //
   fp.def(py::init<>(), R"doc(
-      Initialize a ``FieldPosition`` instance with no specified field.
+      Initialize a :class:`!FieldPosition` instance with no specified field.
       )doc")
       .def(py::init<int32_t>(), py::arg("field"), R"doc(
-      Initialize a ``FieldPosition`` instance with the specified field.
+      Initialize a :class:`!FieldPosition` instance with the specified field.
 
       *field* is an identifier that specifies a field in the formatted output.
       Typically, this is a constant whose name ends with _FIELD. If field
@@ -74,7 +74,7 @@ void init_fieldpos(py::module &m) {
          :class:`URelativeDateTimeFormatterField`
       )doc")
       .def(py::init<const FieldPosition &>(), py::arg("other"), R"doc(
-      Initialize a ``FieldPosition`` instance from a copy of *other*.
+      Initialize a :class:`!FieldPosition` instance from a copy of *other*.
       )doc");
 
   fp.def("__copy__", &FieldPosition::clone, R"doc(

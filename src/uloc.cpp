@@ -81,7 +81,7 @@ Types for ``uloc_getAvailableByType`` and ``uloc_countAvailableByType``.
   //
   py::native_enum<ULocDataLocaleType>(m, "ULocDataLocaleType", "enum.IntEnum",
                                       R"doc(
-Constants for ``.get_locale()``.
+Constants for :meth:`!*.get_locale`.
 
 Allow user to select whether she wants information on requested, valid or
 actual locale. For example, a collator for "en_US_CALIFORNIA" was requested.
@@ -92,13 +92,13 @@ The locale is considered supported by ICU if there is a core ICU bundle for
 that locale (although it may be empty).
       )doc")
       .value("ULOC_ACTUAL_LOCALE", ULOC_ACTUAL_LOCALE, R"doc(
-             This is locale the data actually comes from.
+             Actual locale. This is the locale the data actually comes from.
              )doc")
       .value("ULOC_VALID_LOCALE", ULOC_VALID_LOCALE, R"doc(
-             This is the most specific locale supported by ICU.
+             Valid locale. This is the most specific locale supported by ICU.
              )doc")
       .value("ULOC_REQUESTED_LOCALE", ULOC_REQUESTED_LOCALE, R"doc(
-             This is the requested locale.
+             Requested locale.
 
              .. version-deprecated:: ICU2.8
              )doc")

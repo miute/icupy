@@ -69,10 +69,10 @@ void init_unistr(py::module &m, py::class_<Replaceable, UObject> &rep,
           py::arg("dest"), R"doc(
       Copy a substring of this object, retaining the metadata.
 
-      *start* is the start index for copying, inclusive. It must be
+      *start* is the start index for copying, inclusive. It must be in
       [0, *limit*].
 
-      *limit* is the end index for copying, exclusive. It must be
+      *limit* is the end index for copying, exclusive. It must be in
       [*start*, :meth:`.length`].
 
       *dest* is the destination index. The characters from *start* to *limit-1*
@@ -103,10 +103,10 @@ void init_unistr(py::module &m, py::class_<Replaceable, UObject> &rep,
       py::arg("start"), py::arg("limit"), py::arg("text"), R"doc(
       Replace the specified range of this text with the specified string.
 
-      *start* is the start index for replacement, inclusive. It must be
+      *start* is the start index for replacement, inclusive. It must be in
       [0, *limit*].
 
-      *limit* is the end index for replacement, exclusive. It must be
+      *limit* is the end index for replacement, exclusive. It must be in
       [*start*, :meth:`.length`].
 
       *text* is the string with which to replace the substring.
@@ -134,8 +134,8 @@ string.
 
              .. note::
 
-                Use the :attr:`US_INV` instead of the full qualification for
-                this value.
+                Use the :attr:`~icupy.icu.US_INV` instead of the full
+                qualification for this value.
       )doc")
       .export_values()
       .finalize();
@@ -146,28 +146,29 @@ string.
   us.def(
         // [1] UnicodeString()
         py::init<>(), R"doc(
-      Initialize a ``UnicodeString`` instance as an empty string.
+      Initialize a :class:`!UnicodeString` instance as an empty string.
       )doc")
       .def(
           // [2] UnicodeString(int32_t capacity, UChar32 c, int32_t count)
           py::init<int32_t, UChar32, int32_t>(), py::arg("capacity"),
           py::arg("c"), py::arg("count"), R"doc(
-      Initialize a ``UnicodeString`` instance using a string that repeats the
-      specified code point the specified count of times.
+      Initialize a :class:`!UnicodeString` instance using a string that repeats
+      the specified code point the specified count of times.
 
-      *capacity* is the number of ``char16_t`` that this ``UnicodeString`` can
-      hold before resizing is required. If *count* is greater than 0 and
-      *count* code points *c* occupy more space than *capacity*, *capacity* is
-      adjusted accordingly.
+      *capacity* is the number of ``char16_t``\ s that this
+      :class:`!UnicodeString` can hold before resizing is required. If *count*
+      is greater than 0 and *count* code points *c* occupy more space than
+      *capacity*, *capacity* is adjusted accordingly.
 
-      *c* is the code point to repeat.
+      *c* is the code point to be repeated.
 
-      *count* is the number of times to repeat *c*.
+      *count* is the number of times *c* is repeated.
       )doc")
       .def(
           // [4] UnicodeString(UChar32 ch)
           py::init<UChar32>(), py::arg("ch"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified code point.
+      Initialize a :class:`!UnicodeString` instance with the specified code
+      point.
       )doc")
       .def(
           // [10] UnicodeString(const S &text)
@@ -180,7 +181,7 @@ string.
 #endif
           }),
           py::arg("text"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified string.
+      Initialize a :class:`!UnicodeString` instance with the specified string.
       )doc")
       .def(
           // [6] UnicodeString(const char16_t *text, int32_t textLength)
@@ -188,7 +189,7 @@ string.
             return std::make_unique<UnicodeString>(text.data(), text_length);
           }),
           py::arg("text"), py::arg("text_length"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified string.
+      Initialize a :class:`!UnicodeString` instance with the specified string.
 
       *text* is the string to be used for initialization.
 
@@ -202,11 +203,15 @@ string.
             return std::make_unique<UnicodeString>(codepage_data_text);
           }),
           py::arg("codepage_data"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified codepage data
-      using the default converter.
+      Initialize a :class:`!UnicodeString` instance with the specified codepage
+      data using the default converter.
 
       *codepage_data* is a NUL-terminated byte sequence encoded in the
       platform's default codepage to be used for initialization.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc")
       .def(
           // [18] UnicodeString(const char *codepageData, const char *codepage)
@@ -218,8 +223,8 @@ string.
                 codepage_data_text, codepage ? codepage->data() : nullptr);
           }),
           py::arg("codepage_data"), py::arg("codepage"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified codepage data
-      using the specified converter.
+      Initialize a :class:`!UnicodeString` instance with the specified codepage
+      data using the specified converter.
 
       *codepage_data* is a NUL-terminated byte sequence to be used for
       initialization.
@@ -233,6 +238,10 @@ string.
 
          For invariant-character strings use
          ``UnicodeString(src, text_length, inv)`` instead.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc")
       .def(
           // [17] UnicodeString(const char *codepageData, int32_t dataLength)
@@ -245,13 +254,17 @@ string.
                                                    data_length);
           }),
           py::arg("codepage_data"), py::arg("data_length"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified codepage data
-      using the default converter.
+      Initialize a :class:`!UnicodeString` instance with the specified codepage
+      data using the default converter.
 
       *codepage_data* is a byte sequence to be used for initialization.
 
       *data_length* is the length of *codepage_data*. If *data_length* is -1,
       the length of *codepage_data* is determined by the NUL-terminator.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc")
       .def(
           // [19] UnicodeString(const char *codepageData,
@@ -269,8 +282,8 @@ string.
           }),
           py::arg("codepage_data"), py::arg("data_length"), py::arg("codepage"),
           R"doc(
-      Initialize a ``UnicodeString`` instance with the specified codepage data
-      using the specified converter.
+      Initialize a :class:`!UnicodeString` instance with the specified codepage
+      data using the specified converter.
 
       *codepage_data* is a byte sequence to be used for initialization.
 
@@ -286,6 +299,10 @@ string.
 
          For invariant-character strings use
          ``UnicodeString(src, text_length, inv)`` instead.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc")
       .def(
           // [20] UnicodeString(const char *src,
@@ -307,8 +324,8 @@ string.
             return result;
           }),
           py::arg("src"), py::arg("src_length"), py::arg("cnv"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified codepage data
-      using the specified converter.
+      Initialize a :class:`!UnicodeString` instance with the specified codepage
+      data using the specified converter.
 
       *src* is a byte sequence to be used for initialization.
 
@@ -332,7 +349,7 @@ string.
                                                    inv);
           }),
           py::arg("src"), py::arg("text_length"), py::arg("inv"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified
+      Initialize a :class:`!UnicodeString` instance with the specified
       invariant-character string.
 
       *src* is a string containing only invariant characters to be used for
@@ -346,14 +363,14 @@ string.
       .def(
           // [22] UnicodeString(const UnicodeString &that)
           py::init<const UnicodeString &>(), py::arg("other"), R"doc(
-      Initialize a ``UnicodeString`` instance from a copy of *other*.
+      Initialize a :class:`!UnicodeString` instance from a copy of *other*.
       )doc")
       .def(
           // [24] UnicodeString(const UnicodeString &src,
           //                    int32_t srcStart)
           py::init<const UnicodeString &, int32_t>(), py::arg("src"),
           py::arg("src_start"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified string.
+      Initialize a :class:`!UnicodeString` instance with the specified string.
 
       *src* is a string object to be copied.
 
@@ -366,7 +383,7 @@ string.
           //                    int32_t srcLength)
           py::init<const UnicodeString &, int32_t, int32_t>(), py::arg("src"),
           py::arg("src_start"), py::arg("src_length"), R"doc(
-      Initialize a ``UnicodeString`` instance with the specified string.
+      Initialize a :class:`!UnicodeString` instance with the specified string.
 
       *src* is a string object to be copied.
 
@@ -1343,7 +1360,7 @@ string.
       Convert this text to the codepage string using the specified converter
       and return the result.
 
-      *cnv* is a converter to be used for conversion, and
+      *cnv* is a converter object to be used for conversion, and
       :func:`ucnv_reset_from_unicode` will be called.
 
       .. seealso::
@@ -1415,6 +1432,10 @@ string.
 
          For invariant-character strings use
          ``extract(start, start_length, inv)`` instead.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc")
       .def(
           // [6] extract(int32_t start, int32_t startLength, char *target,
@@ -1468,6 +1489,10 @@ string.
       *start* is the start index of this text, inclusive.
 
       *start_length* is the length of this text to be converted.
+
+      .. seealso::
+
+         :func:`ucnv_get_default_name`
       )doc");
 
   us.def(
@@ -1548,9 +1573,9 @@ string.
       Replace all occurrences of *old_text* in the specified range of this text
       with *new_text* and return the text itself.
 
-      *start* is the start index of this text, inclusive.
+      *start* is the start index of this text to be processed, inclusive.
 
-      *length* is the length of this text to consider.
+      *length* is the length of this text to be processed.
 
       *old_text* is a string to be replaced.
 
@@ -1576,9 +1601,9 @@ string.
       Replace all occurrences of *old_text* in the specified range of this text
       with *new_text* and return the text itself.
 
-      *start* is the start index of this text, inclusive.
+      *start* is the start index of this text to be processed, inclusive.
 
-      *length* is the length of this text to consider.
+      *length* is the length of this text to be processed.
 
       *old_text* is a string to be replaced.
 
@@ -1609,7 +1634,8 @@ string.
         return UnicodeString::fromUTF32(p, length);
       },
       py::arg("utf32"), R"doc(
-      Create a new ``UnicodeString`` instance from a UTF-32 byte sequence.
+      Create a new :class:`!UnicodeString` instance from a UTF-32 byte
+      sequence.
 
       Illegal input is replaced with U+FFFD.
 
@@ -1624,7 +1650,7 @@ string.
         return UnicodeString::fromUTF8(StringPiece(utf8));
       },
       py::arg("utf8"), R"doc(
-      Create a new ``UnicodeString`` instance from a UTF-8 byte sequence.
+      Create a new :class:`!UnicodeString` instance from a UTF-8 byte sequence.
 
       Illegal input is replaced with U+FFFD.
 
@@ -1651,10 +1677,10 @@ string.
 
       .. note::
 
-         The ``memoryview`` object returned by this method is valid until
-         the ``UnicodeString`` object is modified. Once modified, the
-         ``memoryview`` object becomes semantically invalid and should not be
-         used anymore.
+         The :obj:`memoryview` object returned by this method is valid until
+         the :class:`!UnicodeString` object is modified. Once modified, the
+         :obj:`memoryview` object becomes semantically invalid and should not
+         be used anymore.
 
       .. seealso::
 
@@ -1706,10 +1732,10 @@ string.
 
       .. note::
 
-         The ``memoryview`` object returned by this method is valid until
-         the ``UnicodeString`` object is modified. Once modified, the
-         ``memoryview`` object becomes semantically invalid and should not be
-         used anymore.
+         The :obj:`memoryview` object returned by this method is valid until
+         the :class:`!UnicodeString` object is modified. Once modified, the
+         :obj:`memoryview` object becomes semantically invalid and should not
+         be used anymore.
 
       .. seealso::
 
@@ -1753,9 +1779,9 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is a string to search for.
+      *src_chars* is a string to be searched for.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -1776,11 +1802,12 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is a string to search for.
+      *src_chars* is a string to be searched for.
 
-      *src_start* is the start index of *src_chars* to search for, inclusive.
+      *src_start* is the start index of *src_chars* to be searched for,
+      inclusive.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -1800,12 +1827,12 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_text* is the string to search for.
+      *src_text* is the string to be searched for.
 
-      *src_start* is the start index of *src_text* to search for,
+      *src_start* is the start index of *src_text* to be searched for,
       inclusive.
 
-      *src_length* is the length of *src_text* to search for.
+      *src_length* is the length of *src_text* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -1837,7 +1864,7 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *text* is the string to search for.
+      *text* is the string to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -1853,7 +1880,7 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *text* is the string to search for.
+      *text* is the string to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -1874,9 +1901,9 @@ string.
       Return the index of the first occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is the string to search for.
+      *src_chars* is the string to be searched for.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2043,9 +2070,9 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is a string to search for.
+      *src_chars* is a string to be searched for.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2067,11 +2094,12 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is a string to search for.
+      *src_chars* is a string to be searched for.
 
-      *src_start* is the start index of *src_chars* to search for, inclusive.
+      *src_start* is the start index of *src_chars* to be searched for,
+      inclusive.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2091,12 +2119,12 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_text* is the string to search for.
+      *src_text* is the string to be searched for.
 
-      *src_start* is the start index of *src_text* to search for,
+      *src_start* is the start index of *src_text* to be searched for,
       inclusive.
 
-      *src_length* is the length of *src_text* to search for.
+      *src_length* is the length of *src_text* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2128,7 +2156,7 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *text* is the string to search for.
+      *text* is the string to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2144,7 +2172,7 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *text* is the string to search for.
+      *text* is the string to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2166,9 +2194,9 @@ string.
       Return the index of the last occurrence of the specified string within
       the specified range of this text, or -1 if not found.
 
-      *src_chars* is the string to search for.
+      *src_chars* is the string to be searched for.
 
-      *src_length* is the length of *src_chars* to search for.
+      *src_length* is the length of *src_chars* to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2195,7 +2223,7 @@ string.
       Return the index of the last occurrence of the specified code point
       within the specified range of this text, or -1 if not found.
 
-      *c* is the code point to search for.
+      *c* is the code point to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2210,7 +2238,7 @@ string.
       Return the index of the last occurrence of the specified code point
       within the specified range of this text, or -1 if not found.
 
-      *c* is the code point to search for.
+      *c* is the code point to be searched for.
 
       *start* is the start index of this text to be searched, inclusive.
 
@@ -2646,7 +2674,7 @@ string.
 
       .. version-deprecated:: 0.24
 
-         Do not use this method. It may be removed in a future release.
+         Do not use. It may be removed in a future release.
       )doc");
 
   us.def("temp_sub_string_between", &UnicodeString::tempSubStringBetween,
@@ -2661,7 +2689,7 @@ string.
 
       .. version-deprecated:: 0.24
 
-         Do not use this method. It may be removed in a future release.
+         Do not use. It may be removed in a future release.
       )doc");
 
   us.def(
