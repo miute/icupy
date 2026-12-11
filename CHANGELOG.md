@@ -15,6 +15,10 @@
 
 - **Breaking:** drop support for ICU older than 74 ([#276])
 
+### Fixed
+
+- Fix the return type annotation of `Formattable.get_object()` ([#279])
+
 <!-- 2026-05-31/2026-10-24 -->
 ## [0.25.0] - 2026-10-24
 
@@ -466,3 +470,4 @@ Initial release.
 [#276]: https://github.com/miute/icupy/pull/276
 [#277]: https://github.com/miute/icupy/pull/277
 [#278]: https://github.com/miute/icupy/pull/278
+[#279]: https://github.com/miute/icupy/pull/279
