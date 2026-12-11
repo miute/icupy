@@ -1,5 +1,6 @@
 #include "main.hpp"
 #include <pybind11/operators.h>
+#include <pybind11/stl.h>
 #include <unicode/strenum.h>
 
 using namespace icu;
@@ -132,7 +133,8 @@ void init_strenum(py::module &m) {
 
   se.def(
       "next",
-      [](StringEnumeration &self) {
+      [](StringEnumeration &self)
+          -> std::variant<const char *, std::nullptr_t> {
         ErrorCode error_code;
         auto result = self.next(nullptr, error_code);
         if (error_code.isFailure()) {
@@ -165,7 +167,8 @@ void init_strenum(py::module &m) {
 
   se.def(
       "snext",
-      [](StringEnumeration &self) {
+      [](StringEnumeration &self)
+          -> std::variant<const UnicodeString *, std::nullptr_t> {
         ErrorCode error_code;
         auto result = self.snext(error_code);
         if (error_code.isFailure()) {
@@ -185,7 +188,8 @@ void init_strenum(py::module &m) {
 
   se.def(
       "unext",
-      [](StringEnumeration &self) {
+      [](StringEnumeration &self)
+          -> std::variant<const char16_t *, std::nullptr_t> {
         ErrorCode error_code;
         auto result = self.unext(nullptr, error_code);
         if (error_code.isFailure()) {

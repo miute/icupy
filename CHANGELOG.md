@@ -18,6 +18,7 @@
 ### Fixed
 
 - Fix the return type annotation of `Formattable.get_object()` ([#279])
+- Fix the return type annotation of `StringEnumeration.next()` ([#280])
 
 <!-- 2026-05-31/2026-10-24 -->
 ## [0.25.0] - 2026-10-24
@@ -471,3 +472,4 @@ Initial release.
 [#277]: https://github.com/miute/icupy/pull/277
 [#278]: https://github.com/miute/icupy/pull/278
 [#279]: https://github.com/miute/icupy/pull/279
+[#280]: https://github.com/miute/icupy/pull/280
