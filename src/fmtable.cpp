@@ -460,30 +460,27 @@ contains exactly one type.
       "get_object",
       [](const Formattable &self)
           -> std::variant<const BasicTimeZone *, const Calendar *,
-                          const CurrencyAmount *, const DateInterval *,
-                          const TimeUnitAmount *, const UObject *> {
+                          const DateInterval *, const Measure *,
+                          const UObject *, std::nullptr_t> {
         auto obj = self.getObject();
-        if (obj) {
-          auto cal = dynamic_cast<const Calendar *>(obj);
-          if (cal) {
-            return cal;
-          }
-          auto camt = dynamic_cast<const CurrencyAmount *>(obj);
-          if (camt) {
-            return camt;
-          }
-          auto dtitv = dynamic_cast<const DateInterval *>(obj);
-          if (dtitv) {
-            return dtitv;
-          }
-          auto tuamt = dynamic_cast<const TimeUnitAmount *>(obj);
-          if (tuamt) {
-            return tuamt;
-          }
-          auto btz = dynamic_cast<const BasicTimeZone *>(obj);
-          if (btz) {
-            return btz;
-          }
+        if (!obj) {
+          return nullptr;
+        }
+        auto calendar = dynamic_cast<const Calendar *>(obj);
+        if (calendar) {
+          return calendar;
+        }
+        auto dtintrv = dynamic_cast<const DateInterval *>(obj);
+        if (dtintrv) {
+          return dtintrv;
+        }
+        auto measure = dynamic_cast<const Measure *>(obj);
+        if (measure) {
+          return measure;
+        }
+        auto basictz = dynamic_cast<const BasicTimeZone *>(obj);
+        if (basictz) {
+          return basictz;
         }
         return obj;
       },

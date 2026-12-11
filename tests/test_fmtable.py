@@ -78,6 +78,10 @@ def test_api() -> None:
 
     # const UObject *icu::Formattable::getObject()
     assert fmt2.get_object() is None
+    assert fmt3.get_object() is None
+    assert fmt4.get_object() is None
+    assert fmt5.get_object() is None
+    assert fmt8.get_object() is None
     assert fmt10.get_object() is None
 
     # [1]
@@ -277,40 +281,78 @@ def test_formattable() -> None:
 
     # [11]
     # icu::Formattable::Formattable(UObject *objectToAdopt)
-    fmt11a = icu.Formattable(icu.Calendar.create_instance("en"))
+
+    # icu.GregorianCalendar
+    calendar1 = icu.Calendar.create_instance("en")
+    assert isinstance(calendar1, icu.GregorianCalendar)
+    fmt11a = icu.Formattable(calendar1)
     assert fmt11a.get_type() == icu.Formattable.OBJECT
-    assert isinstance(fmt11a.get_object(), icu.Calendar)
+    assert type(fmt11a.get_object()) == type(calendar1)
 
-    fmt11b = icu.Formattable(icu.CurrencyAmount(1, "JPY"))
+    # icu.Calendar
+    calendar2 = icu.Calendar.create_instance("ja_JP@calendar=japanese")
+    assert not isinstance(calendar2, icu.GregorianCalendar)
+    assert isinstance(calendar2, icu.Calendar)
+    fmt11b = icu.Formattable(calendar2)
     assert fmt11b.get_type() == icu.Formattable.OBJECT
-    assert isinstance(fmt11b.get_object(), icu.CurrencyAmount)
+    assert type(fmt11b.get_object()) == type(calendar2)
 
-    fmt11c = icu.Formattable(icu.DateInterval(0, 1))
+    # icu.DateInterval
+    dtintrv = icu.DateInterval(0, 1)
+    fmt11c = icu.Formattable(dtintrv)
     assert fmt11c.get_type() == icu.Formattable.OBJECT
-    assert isinstance(fmt11c.get_object(), icu.DateInterval)
+    assert type(fmt11c.get_object()) == type(dtintrv)
 
-    fmt11d = icu.Formattable(icu.TimeUnitAmount(1, icu.TimeUnit.UTIMEUNIT_DAY))
+    # icu.Measure
+    measure = icu.Measure(icu.Formattable(1), icu.MeasureUnit.create_meter())
+    fmt11d = icu.Formattable(measure)
     assert fmt11d.get_type() == icu.Formattable.OBJECT
-    assert isinstance(fmt11d.get_object(), icu.TimeUnitAmount)
+    assert type(fmt11d.get_object()) == type(measure)
 
-    fmt11e = icu.Formattable(icu.TimeZone.create_time_zone("JST"))
+    # icu.CurrencyAmount
+    curramt = icu.CurrencyAmount(1, "JPY")
+    fmt11e = icu.Formattable(curramt)
     assert fmt11e.get_type() == icu.Formattable.OBJECT
-    assert isinstance(fmt11e.get_object(), icu.TimeZone)
+    assert type(fmt11e.get_object()) == type(curramt)
+
+    # icu.TimeUnitAmount
+    tmutamt = icu.TimeUnitAmount(1, icu.TimeUnit.UTIMEUNIT_DAY)
+    fmt11f = icu.Formattable(tmutamt)
+    assert fmt11f.get_type() == icu.Formattable.OBJECT
+    assert type(fmt11f.get_object()) == type(tmutamt)
+
+    # icu.BasicTimeZone (OlsonTimeZone)
+    tz1 = icu.TimeZone.create_time_zone("JST")
+    assert isinstance(tz1, icu.BasicTimeZone)
+    assert not isinstance(tz1, icu.SimpleTimeZone)
+    assert not isinstance(tz1, icu.RuleBasedTimeZone)
+    assert not isinstance(tz1, icu.VTimeZone)
+    fmt11m = icu.Formattable(tz1)
+    assert fmt11m.get_type() == icu.Formattable.OBJECT
+    assert type(fmt11m.get_object()) == type(tz1)
+
+    # icu.SimpleTimeZone
+    tz2 = icu.TimeZone.get_gmt()
+    assert isinstance(tz2, icu.SimpleTimeZone)
+    fmt11n = icu.Formattable(tz2)
+    assert fmt11n.get_type() == icu.Formattable.OBJECT
+    assert type(fmt11n.get_object()) == type(tz2)
+
+    # icu.RuleBasedTimeZone
+    rule = icu.InitialTimeZoneRule("STD", 0, 0)
+    tz3 = icu.RuleBasedTimeZone("r1", rule)
+    fmt11o = icu.Formattable(tz3)
+    assert fmt11o.get_type() == icu.Formattable.OBJECT
+    assert type(fmt11o.get_object()) == type(tz3)
+
+    # icu.VTimeZone
+    tz4 = icu.VTimeZone.create_vtime_zone_by_id("America/New_York")
+    fmt11p = icu.Formattable(tz4)
+    assert fmt11p.get_type() == icu.Formattable.OBJECT
+    assert type(fmt11p.get_object()) == type(tz4)
 
     # [12]
     # icu::Formattable::Formattable(const Formattable &)
     fmt12 = icu.Formattable(fmt10)
     assert fmt12.get_type() == icu.Formattable.ARRAY
     assert fmt12.get_array() == array
-
-
-def test_get_object_upcasting() -> None:
-    fmt = icu.Formattable(icu.TimeZone.get_gmt())
-    zone = fmt.get_object()
-    assert isinstance(zone, icu.SimpleTimeZone)
-
-    # TimeZone -> BasicTimeZone
-    fmt = icu.Formattable(icu.TimeZone.create_time_zone("JST"))
-    zone = fmt.get_object()
-    assert not isinstance(zone, icu.SimpleTimeZone)
-    assert isinstance(zone, icu.BasicTimeZone)
