@@ -234,10 +234,10 @@ contains exactly one type.
 
   fmt.def(
       "__getitem__",
-      [](Formattable &self, int32_t index) -> Formattable & {
+      [](Formattable &self, int32_t index) -> const Formattable * {
         int32_t count;
         ErrorCode error_code;
-        self.getArray(count, error_code);
+        auto p = self.getArray(count, error_code);
         if (error_code.isFailure()) {
           throw icupy::ICUError(error_code);
         }
@@ -249,9 +249,9 @@ contains exactly one type.
           throw py::index_error("array index out of range: " +
                                 std::to_string(index));
         }
-        return self[actual_index];
+        return p + actual_index;
       },
-      py::arg("index"), R"doc(
+      py::return_value_policy::reference, py::arg("index"), R"doc(
       Return the element at the specified index in the array.
 
       .. note::
