@@ -121,20 +121,6 @@ def test_api() -> None:
     assert not (fmt3 == fmt4)
     assert not (fmt3 == fmt5)
 
-    # Formattable &icu::Formattable::operator[](int32_t index)
-    assert fmt10[0] == fmt2
-    assert fmt10[1] == fmt3
-    assert fmt10[2] == fmt4
-    assert fmt10[3] == fmt5
-    assert fmt10[4] == fmt8
-    with pytest.raises(IndexError):  # Non-standard
-        _ = fmt10[5]
-    assert fmt10[-1] == fmt8  # Non-standard
-
-    with pytest.raises(icu.ICUError) as exc_info:  # Non-standard
-        _ = fmt2[0]
-    assert exc_info.value.args[0] == icu.UErrorCode.U_INVALID_FORMAT_ERROR
-
     fmt1 = icu.Formattable()
 
     # void icu::Formattable::setArray(
@@ -356,3 +342,31 @@ def test_formattable() -> None:
     fmt12 = icu.Formattable(fmt10)
     assert fmt12.get_type() == icu.Formattable.ARRAY
     assert fmt12.get_array() == array
+
+
+def test_getitem() -> None:
+    fmt2 = icu.Formattable(1231027200000.0, icu.Formattable.IS_DATE)
+    fmt3 = icu.Formattable(float(icu.INT32_MAX))
+    fmt4 = icu.Formattable(icu.INT32_MAX)
+    fmt5 = icu.Formattable(icu.INT32_MAX + 1)
+    fmt8 = icu.Formattable("1e-3")
+    fmt10 = icu.Formattable([fmt2, fmt3, fmt4, fmt5, fmt8])
+
+    # Formattable &icu::Formattable::operator[](int32_t index)
+    assert fmt10[0] == fmt2
+    assert fmt10[1] == fmt3
+    assert fmt10[2] == fmt4
+    assert fmt10[3] == fmt5
+    assert fmt10[4] == fmt8
+    with pytest.raises(IndexError):  # Non-standard
+        _ = fmt10[5]
+    assert fmt10[-1] == fmt8  # Non-standard
+
+    with pytest.raises(icu.ICUError) as exc_info:  # Non-standard
+        _ = fmt2[0]
+    assert exc_info.value.args[0] == icu.UErrorCode.U_INVALID_FORMAT_ERROR
+
+    assert fmt10[1].get_type() == icu.Formattable.DOUBLE
+    fmt10[1].set_string("1e-3")
+    assert fmt10[1].get_type() == icu.Formattable.STRING
+    assert fmt10[1].get_string() == "1e-3"
