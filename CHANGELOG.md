@@ -6,6 +6,7 @@
 ### Changed
 
 - Update docstring ([#278])
+- Bump pybind11 from 3.0.4 to 3.1.0 ([#284])
 
 ### Added
 
@@ -477,3 +478,4 @@ Initial release.
 [#280]: https://github.com/miute/icupy/pull/280
 [#281]: https://github.com/miute/icupy/pull/281
 [#282]: https://github.com/miute/icupy/pull/282
+[#284]: https://github.com/miute/icupy/pull/284
