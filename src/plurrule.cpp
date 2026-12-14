@@ -167,9 +167,9 @@ void init_plurrule(py::module &, py::class_<PluralRules, UObject> &pr) {
       py::arg("number"));
 #endif // (U_ICU_VERSION_MAJOR_NUM >= 68)
 
-  pr.def("select", py::overload_cast<double>(&PluralRules::select, py::const_),
-         py::arg("number").noconvert())
+  pr.def("select", py::overload_cast<int32_t>(&PluralRules::select, py::const_),
+         py::arg("number"))
       .def("select",
-           py::overload_cast<int32_t>(&PluralRules::select, py::const_),
+           py::overload_cast<double>(&PluralRules::select, py::const_),
            py::arg("number"));
 }

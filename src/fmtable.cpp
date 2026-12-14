@@ -99,14 +99,14 @@ contains exactly one type.
 
       *flag* must be :attr:`.IS_DATE`.
       )doc")
-      .def(py::init<double>(), py::arg("d").noconvert(), R"doc(
-      Initialize a :class:`!Formattable` instance with a ``double`` value.
-      )doc")
       .def(py::init<int32_t>(), py::arg("l"), R"doc(
       Initialize a :class:`!Formattable` instance with a 32-bit integer value.
       )doc")
       .def(py::init<int64_t>(), py::arg("ll"), R"doc(
       Initialize a :class:`!Formattable` instance with a 64-bit integer value.
+      )doc")
+      .def(py::init<double>(), py::arg("d"), R"doc(
+      Initialize a :class:`!Formattable` instance with a ``double`` value.
       )doc")
       .def(
           // [7] Formattable::Formattable(StringPiece number,

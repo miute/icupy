@@ -183,52 +183,6 @@ Tags for the predefined rulesets.
           },
           py::arg("obj"), py::arg("append_to"))
       .def(
-          // [9] icu::RuleBasedNumberFormat::format
-          "format",
-          [](const RuleBasedNumberFormat &self, double number,
-             const icupy::UnicodeStringVariant &rule_set_name,
-             UnicodeString &to_append_to,
-             FieldPosition &pos) -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, icupy::to_unistr(rule_set_name),
-                                       to_append_to, pos, error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number").noconvert(), py::arg("rule_set_name"),
-          py::arg("to_append_to"), py::arg("pos"))
-      .def(
-          // [10] icu::NumberFormat::format
-          "format",
-          py::overload_cast<double, UnicodeString &>(&NumberFormat::format,
-                                                     py::const_),
-          py::arg("number").noconvert(), py::arg("append_to"))
-      .def(
-          // [11] icu::NumberFormat::format
-          // [14] icu::RuleBasedNumberFormat::format
-          "format",
-          py::overload_cast<double, UnicodeString &, FieldPosition &>(
-              &RuleBasedNumberFormat::format, py::const_),
-          py::arg("number").noconvert(), py::arg("append_to"), py::arg("pos"))
-      .def(
-          // [13] icu::NumberFormat::format
-          "format",
-          [](const NumberFormat &self, double number, UnicodeString &append_to,
-             std::optional<FieldPositionIterator *> &pos_iter)
-              -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, append_to,
-                                       pos_iter.value_or(nullptr), error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number").noconvert(), py::arg("append_to"),
-          py::arg("pos_iter"))
-      .def(
           // [15] icu::RuleBasedNumberFormat::format
           // [21] icu::RuleBasedNumberFormat::format
           "format",
@@ -267,6 +221,51 @@ Tags for the predefined rulesets.
           // [25] icu::NumberFormat::format
           "format",
           [](const NumberFormat &self, int64_t number, UnicodeString &append_to,
+             std::optional<FieldPositionIterator *> &pos_iter)
+              -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, append_to,
+                                       pos_iter.value_or(nullptr), error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("append_to"), py::arg("pos_iter"))
+      .def(
+          // [9] icu::RuleBasedNumberFormat::format
+          "format",
+          [](const RuleBasedNumberFormat &self, double number,
+             const icupy::UnicodeStringVariant &rule_set_name,
+             UnicodeString &to_append_to,
+             FieldPosition &pos) -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, icupy::to_unistr(rule_set_name),
+                                       to_append_to, pos, error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("rule_set_name"), py::arg("to_append_to"),
+          py::arg("pos"))
+      .def(
+          // [10] icu::NumberFormat::format
+          "format",
+          py::overload_cast<double, UnicodeString &>(&NumberFormat::format,
+                                                     py::const_),
+          py::arg("number"), py::arg("append_to"))
+      .def(
+          // [11] icu::NumberFormat::format
+          // [14] icu::RuleBasedNumberFormat::format
+          "format",
+          py::overload_cast<double, UnicodeString &, FieldPosition &>(
+              &RuleBasedNumberFormat::format, py::const_),
+          py::arg("number"), py::arg("append_to"), py::arg("pos"))
+      .def(
+          // [13] icu::NumberFormat::format
+          "format",
+          [](const NumberFormat &self, double number, UnicodeString &append_to,
              std::optional<FieldPositionIterator *> &pos_iter)
               -> UnicodeString & {
             ErrorCode error_code;

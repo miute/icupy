@@ -250,47 +250,6 @@ For more information, see the
           },
           py::arg("obj"), py::arg("append_to"))
       .def(
-          // [8] icu::NumberFormat::format
-          "format",
-          [](const NumberFormat &self, double number,
-             UnicodeString &append_to) -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, append_to, error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number"), py::arg("append_to"))
-      .def(
-          // [9] icu::NumberFormat::format
-          "format",
-          [](const NumberFormat &self, double number, UnicodeString &append_to,
-             FieldPosition &pos) -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, append_to, pos, error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number"), py::arg("append_to"), py::arg("pos"))
-      .def(
-          // [11] icu::NumberFormat::format
-          "format",
-          [](const NumberFormat &self, double number, UnicodeString &append_to,
-             std::optional<FieldPositionIterator *> &pos_iter)
-              -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, append_to,
-                                       pos_iter.value_or(nullptr), error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number"), py::arg("append_to"), py::arg("pos_iter"))
-      .def(
           // [12] icu::NumberFormat::format
           // [16] icu::NumberFormat::format
           "format",
@@ -323,6 +282,47 @@ For more information, see the
           // [19] icu::NumberFormat::format
           "format",
           [](const NumberFormat &self, int64_t number, UnicodeString &append_to,
+             std::optional<FieldPositionIterator *> &pos_iter)
+              -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, append_to,
+                                       pos_iter.value_or(nullptr), error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("append_to"), py::arg("pos_iter"))
+      .def(
+          // [8] icu::NumberFormat::format
+          "format",
+          [](const NumberFormat &self, double number,
+             UnicodeString &append_to) -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, append_to, error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("append_to"))
+      .def(
+          // [9] icu::NumberFormat::format
+          "format",
+          [](const NumberFormat &self, double number, UnicodeString &append_to,
+             FieldPosition &pos) -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, append_to, pos, error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("append_to"), py::arg("pos"))
+      .def(
+          // [11] icu::NumberFormat::format
+          "format",
+          [](const NumberFormat &self, double number, UnicodeString &append_to,
              std::optional<FieldPositionIterator *> &pos_iter)
               -> UnicodeString & {
             ErrorCode error_code;
