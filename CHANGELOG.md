@@ -20,6 +20,7 @@
 - Fix the return type annotation of `Formattable.get_object()` ([#279])
 - Fix the return type annotation of `StringEnumeration.next()` ([#280])
 - Fix the return value of `Formattable.__getitem__()` to return a reference to the element instead of a copy ([#281])
+- Add the missing method: `Formattable.adopt_object()` ([#282])
 
 <!-- 2026-05-31/2026-10-24 -->
 ## [0.25.0] - 2026-10-24
@@ -475,3 +476,4 @@ Initial release.
 [#279]: https://github.com/miute/icupy/pull/279
 [#280]: https://github.com/miute/icupy/pull/280
 [#281]: https://github.com/miute/icupy/pull/281
+[#282]: https://github.com/miute/icupy/pull/282
