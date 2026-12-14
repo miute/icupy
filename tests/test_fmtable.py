@@ -5,6 +5,80 @@ import pytest
 from icupy import icu
 
 
+def test_adopt_object() -> None:
+    # icu::Formattable::adoptObject(UObject *objectToAdopt)
+    fmt1 = icu.Formattable()
+
+    # icu.GregorianCalendar
+    calendar1 = icu.Calendar.create_instance("en")
+    assert isinstance(calendar1, icu.GregorianCalendar)
+    fmt1.adopt_object(calendar1)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == calendar1
+
+    # icu.Calendar
+    calendar2 = icu.Calendar.create_instance("ja_JP@calendar=japanese")
+    assert not isinstance(calendar2, icu.GregorianCalendar)
+    assert isinstance(calendar2, icu.Calendar)
+    fmt1.adopt_object(calendar2)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == calendar2
+
+    # icu.DateInterval
+    dtintrv = icu.DateInterval(0, 1)
+    fmt1.adopt_object(dtintrv)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == dtintrv
+
+    # icu.Measure
+    measure = icu.Measure(icu.Formattable(1), icu.MeasureUnit.create_meter())
+    fmt1.adopt_object(measure)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == measure
+
+    # icu.CurrencyAmount
+    curramt = icu.CurrencyAmount(1, "JPY")
+    fmt1.adopt_object(curramt)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == curramt
+
+    # icu.TimeUnitAmount
+    tmutamt = icu.TimeUnitAmount(1, icu.TimeUnit.UTIMEUNIT_DAY)
+    fmt1.adopt_object(tmutamt)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == tmutamt
+
+    # icu.BasicTimeZone (OlsonTimeZone)
+    tz1 = icu.TimeZone.create_time_zone("JST")
+    assert isinstance(tz1, icu.BasicTimeZone)
+    assert not isinstance(tz1, icu.SimpleTimeZone)
+    assert not isinstance(tz1, icu.RuleBasedTimeZone)
+    assert not isinstance(tz1, icu.VTimeZone)
+    fmt1.adopt_object(tz1)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == tz1
+
+    # icu.SimpleTimeZone
+    tz2 = icu.TimeZone.get_gmt()
+    assert isinstance(tz2, icu.SimpleTimeZone)
+    fmt1.adopt_object(tz2)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == tz2
+
+    # icu.RuleBasedTimeZone
+    rule = icu.InitialTimeZoneRule("STD", 0, 0)
+    tz3 = icu.RuleBasedTimeZone("r1", rule)
+    fmt1.adopt_object(tz3)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == tz3
+
+    # icu.VTimeZone
+    tz4 = icu.VTimeZone.create_vtime_zone_by_id("America/New_York")
+    fmt1.adopt_object(tz4)
+    assert fmt1.get_type() == icu.Formattable.OBJECT
+    assert fmt1.get_object() == tz4
+
+
 def test_api() -> None:
     fmt2 = icu.Formattable(1231027200000.0, icu.Formattable.IS_DATE)
     fmt3 = icu.Formattable(float(icu.INT32_MAX + 1))

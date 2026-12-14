@@ -276,8 +276,58 @@ contains exactly one type.
   // FIXME: Implement "void icu::Formattable::adoptArray(Formattable *array,
   //  int32_t count)".
 
-  // FIXME: Implement "void icu::Formattable::adoptObject(UObject
-  //  *objectToAdopt)".
+  fmt.def(
+         "adopt_object",
+         [](Formattable &self, const Calendar *object_to_adopt) {
+           self.adoptObject(object_to_adopt->clone());
+         },
+         py::arg("object_to_adopt").none(false), R"doc(
+      Set the :class:`Calendar` object and change the data type to
+      :attr:`.OBJECT`.
+
+      .. note::
+
+         An instance of :class:`Calendar` will be copied.
+      )doc")
+      .def(
+          "adopt_object",
+          [](Formattable &self, const DateInterval *object_to_adopt) {
+            self.adoptObject(object_to_adopt->clone());
+          },
+          py::arg("object_to_adopt").none(false), R"doc(
+      Set the :class:`DateInterval` object and change the data type to
+      :attr:`.OBJECT`.
+
+      .. note::
+
+         An instance of :class:`DateInterval` will be copied.
+      )doc")
+      .def(
+          "adopt_object",
+          [](Formattable &self, const Measure *object_to_adopt) {
+            self.adoptObject(object_to_adopt->clone());
+          },
+          py::arg("object_to_adopt").none(false), R"doc(
+      Set the :class:`Measure` object and change the data type to
+      :attr:`.OBJECT`.
+
+      .. note::
+
+         An instance of :class:`Measure` will be copied.
+      )doc")
+      .def(
+          "adopt_object",
+          [](Formattable &self, const TimeZone *object_to_adopt) {
+            self.adoptObject(object_to_adopt->clone());
+          },
+          py::arg("object_to_adopt").none(false), R"doc(
+      Set the :class:`TimeZone` object and change the data type to
+      :attr:`.OBJECT`.
+
+      .. note::
+
+         An instance of :class:`TimeZone` will be copied.
+      )doc");
 
   // FIXME: Implement "void icu::Formattable::adoptString(UnicodeString
   //  *stringToAdopt)".
