@@ -206,31 +206,6 @@ void init_plurfmt(py::module &m) {
           },
           py::arg("obj"), py::arg("append_to"))
       .def(
-          // [5] icu::PluralFormat::format
-          "format",
-          [](const PluralFormat &self, double number) {
-            ErrorCode error_code;
-            auto result = self.format(number, error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number").noconvert())
-      .def(
-          // [6] icu::PluralFormat::format
-          "format",
-          [](const PluralFormat &self, double number, UnicodeString &append_to,
-             FieldPosition &pos) -> UnicodeString & {
-            ErrorCode error_code;
-            auto &result = self.format(number, append_to, pos, error_code);
-            if (error_code.isFailure()) {
-              throw icupy::ICUError(error_code);
-            }
-            return result;
-          },
-          py::arg("number").noconvert(), py::arg("append_to"), py::arg("pos"))
-      .def(
           // [7] icu::PluralFormat::format
           "format",
           [](const PluralFormat &self, int32_t number) {
@@ -246,6 +221,31 @@ void init_plurfmt(py::module &m) {
           // [8] icu::PluralFormat::format
           "format",
           [](const PluralFormat &self, int32_t number, UnicodeString &append_to,
+             FieldPosition &pos) -> UnicodeString & {
+            ErrorCode error_code;
+            auto &result = self.format(number, append_to, pos, error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"), py::arg("append_to"), py::arg("pos"))
+      .def(
+          // [5] icu::PluralFormat::format
+          "format",
+          [](const PluralFormat &self, double number) {
+            ErrorCode error_code;
+            auto result = self.format(number, error_code);
+            if (error_code.isFailure()) {
+              throw icupy::ICUError(error_code);
+            }
+            return result;
+          },
+          py::arg("number"))
+      .def(
+          // [6] icu::PluralFormat::format
+          "format",
+          [](const PluralFormat &self, double number, UnicodeString &append_to,
              FieldPosition &pos) -> UnicodeString & {
             ErrorCode error_code;
             auto &result = self.format(number, append_to, pos, error_code);
