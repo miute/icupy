@@ -7,6 +7,7 @@
 
 - Update docstring ([#278])
 - Bump pybind11 from 3.0.4 to 3.1.0 ([#284])
+- Deprecate the predefined UConverter error callback functions. Use the corresponding wrapper classes instead ([#285])
 
 ### Added
 
@@ -479,3 +480,4 @@ Initial release.
 [#281]: https://github.com/miute/icupy/pull/281
 [#282]: https://github.com/miute/icupy/pull/282
 [#284]: https://github.com/miute/icupy/pull/284
+[#285]: https://github.com/miute/icupy/pull/285
