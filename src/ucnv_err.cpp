@@ -1018,15 +1018,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterFromUCallbackEscape` instead.
-
       .. seealso::
 
          :class:`UConverterFromUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterFromUCallbackEscape` instead.
       )doc");
 
   m.def(
@@ -1053,15 +1051,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterFromUCallbackSkip` instead.
-
       .. seealso::
 
          :class:`UConverterFromUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterFromUCallbackSkip` instead.
       )doc");
 
   m.def(
@@ -1088,15 +1084,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterFromUCallbackStop` instead.
-
       .. seealso::
 
          :class:`UConverterFromUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterFromUCallbackStop` instead.
       )doc");
 
   m.def(
@@ -1124,18 +1118,16 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterFromUCallbackSubstitute` instead.
-
       .. seealso::
 
          :class:`UConverterFromUCallback`
          :func:`ucnv_get_subst_chars`
          :func:`ucnv_set_subst_chars`
          :func:`ucnv_set_subst_string`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterFromUCallbackSubstitute` instead.
       )doc");
 
   m.def(
@@ -1161,15 +1153,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterToUCallbackEscape` instead.
-
       .. seealso::
 
          :class:`UConverterToUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterToUCallbackEscape` instead.
       )doc");
 
   m.def(
@@ -1194,15 +1184,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterToUCallbackSkip` instead.
-
       .. seealso::
 
          :class:`UConverterToUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterToUCallbackSkip` instead.
       )doc");
 
   m.def(
@@ -1227,15 +1215,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterToUCallbackStop` instead.
-
       .. seealso::
 
          :class:`UConverterToUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterToUCallbackStop` instead.
       )doc");
 
   m.def(
@@ -1262,15 +1248,13 @@ any chained callbacks.
 
          Do not call this function directly.
 
-      .. note::
-
-         The Python implementation of this function incurs overhead.
-         For improved performance, consider using
-         :class:`UConverterToUCallbackSubstitute` instead.
-
       .. seealso::
 
          :class:`UConverterToUCallback`
+
+      .. version-deprecated:: 0.26
+
+         Use :class:`UConverterToUCallbackSubstitute` instead.
       )doc");
 
   //
