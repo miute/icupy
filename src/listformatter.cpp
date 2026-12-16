@@ -66,15 +66,13 @@ void init_listformatter(py::module &m) {
 
   lf.def(
       "format",
-      [](const ListFormatter &self, const std::list<UnicodeString> &items,
+      [](const ListFormatter &self, const std::vector<UnicodeString> &items,
          int32_t count, UnicodeString &append_to) -> UnicodeString & {
-        // TODO: Replace std::list with std::vector in the future.
-        std::vector<UnicodeString> values(items.begin(), items.end());
         if (count == -1) {
           count = static_cast<int32_t>(items.size());
         }
         ErrorCode error_code;
-        auto &result = self.format(values.data(), count, append_to, error_code);
+        auto &result = self.format(items.data(), count, append_to, error_code);
         if (error_code.isFailure()) {
           throw icupy::ICUError(error_code);
         }
@@ -85,16 +83,14 @@ void init_listformatter(py::module &m) {
 #if (U_ICU_VERSION_MAJOR_NUM >= 64)
   lf.def(
       "format_strings_to_value",
-      [](const ListFormatter &self, const std::list<UnicodeString> &items,
+      [](const ListFormatter &self, const std::vector<UnicodeString> &items,
          int32_t count) {
-        // TODO: Replace std::list with std::vector in the future.
-        std::vector<UnicodeString> values(items.begin(), items.end());
         if (count == -1) {
           count = static_cast<int32_t>(items.size());
         }
         ErrorCode error_code;
         auto result =
-            self.formatStringsToValue(values.data(), count, error_code);
+            self.formatStringsToValue(items.data(), count, error_code);
         if (error_code.isFailure()) {
           throw icupy::ICUError(error_code);
         }

@@ -240,18 +240,15 @@ void init_msgfmt(py::module &m) {
           // [7] MessageFormat::format
           "format",
           [](const MessageFormat &self,
-             const std::list<UnicodeString> &argument_names,
+             const std::vector<UnicodeString> &argument_names,
              const std::vector<Formattable> &arguments, int32_t count,
              UnicodeString &append_to) -> UnicodeString & {
-            // TODO: Replace std::list with std::vector.
             if (count == -1) {
               count = static_cast<int32_t>(argument_names.size());
             }
-            std::vector<UnicodeString> values(argument_names.begin(),
-                                              argument_names.end());
             ErrorCode error_code;
-            auto &result = self.format(values.data(), arguments.data(), count,
-                                       append_to, error_code);
+            auto &result = self.format(argument_names.data(), arguments.data(),
+                                       count, append_to, error_code);
             if (error_code.isFailure()) {
               throw icupy::ICUError(error_code);
             }
